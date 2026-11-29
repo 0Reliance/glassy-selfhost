@@ -173,7 +173,11 @@ The Docker Compose files, Caddy configuration, scripts and documentation in this
 are licensed under the **MIT License**.
 
 The Glassy application image (`ghcr.io/0reliance/glassy-dash`) pulled by these compose files is
-separately licensed under the **Business Source License 1.1** (BSL 1.1). It is available for
-personal, non-commercial, self-hosted use and will transition to **AGPL-3.0** on 2027-07-13.
+separately licensed under the **Business Source License 1.1** (BSL 1.1) by Poziverse, LLC.
+One person may run it free for their own personal, non-commercial use. An organisation, or any
+commercial use, needs a [seat pack](https://www.glassy.fyi/seat-packs) for the people it covers.
+Offering it to others as a hosted service, or reselling it, needs a separate agreement. The
+licence for each version becomes **AGPL-3.0** three years after that version's release (versions
+released before 1 December 2026 keep 13 July 2027).
 
 For commercial licensing: hello@glassy.fyi
