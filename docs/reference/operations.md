@@ -48,8 +48,8 @@ Addresses use `http://localhost:3000`, the default.
 | Glassy Capture browser extension | ✅ | ✅ |
 | Capture pipeline | ✅ | ✅ |
 | Cloud Sync (pair appliance ⇄ cloud) | ✅ (cloud side) | ✅ (appliance side — token pairing, owner-scoped, single-flight scheduler) |
-| Sync media transfer (voice audio, note images, note backgrounds, document covers, custom backgrounds) | Serves available owner-authorized files | Appliance downloads missing files on eligible pull cycles (beta.40); not two-way file replication or checksum-verified transfer. Instance-wide `mediaMissing` counts every managed source in the `MEDIA_SOURCES` registry (`server/services/sync/mediaIntegrity.js`) — voice audio, note images, note backgrounds, document cover images, and custom backgrounds |
-| Custom backgrounds (upload, 3 renditions, dedup by hash) | ✅ (tier-capped) | ✅ unlocked + synced (beta.40: rows via migration 0107 triggers, bytes via media transfer) |
+| Sync media transfer (voice audio, note images, note backgrounds, document covers, custom backgrounds) | Serves available owner-authorized files | Appliance downloads missing files on eligible pull cycles; not two-way file replication or checksum-verified transfer. Instance-wide `mediaMissing` counts every managed source in the `MEDIA_SOURCES` registry (`server/services/sync/mediaIntegrity.js`) — voice audio, note images, note backgrounds, document cover images, and custom backgrounds |
+| Custom backgrounds (upload, 3 renditions, dedup by hash) | ✅ (tier-capped) | ✅ unlocked + synced (rows and bytes both sync) |
 | Data export (JSON, Obsidian ZIP, GDPR) | ✅ | ✅ |
 | Live Obsidian vault sync | ❌ (server ≠ localhost) | ✅ |
 | Ollama local AI | ❌ | ✅ |
@@ -66,7 +66,7 @@ Addresses use `http://localhost:3000`, the default.
 | People (several people on one Glassy: invites, admins and members, groups, starting setups, shared devices and screens, closed accounts) | ❌ one person per account | ✅ with a seat pack — **People** in the sidebar, `/api/people`, the `glassy_admin_*` tools ([People](../people.md), [section 4](#4-account-management-sub-accounts)) |
 | Uploaded pictures and files | Open only to people who should see them | Same (2.66.0): the owner, people who can open an item they were added to, and anyone for avatars, banners and public items. `UPLOADS_PUBLIC=true` restores the older open behaviour ([section 10](#10-security-hardening)) |
 | Linked accounts (cross-user email linking) | ✅ | ❌ disabled |
-| Public Window (publish to the web) | ✅ | ✅ — resolves from the appliance's own origin; private mode still guards anonymous access, and the signed-in owner views their own window (session attached client-side, beta.36) |
+| Public Window (publish to the web) | ✅ | ✅ — resolves from the appliance's own origin; private mode still guards anonymous access, and the signed-in owner views their own window (session attached client-side) |
 | Social previews (OG tags on `/w/:slug`) | ✅ | ✅ mounted, 401 to anonymous crawlers — private mode is enforced before the User-Agent branch |
 | Follow Glassy people (social graph) | ✅ | ⚠️ works; following cloud people needs outbound internet |
 | Follow external RSS publications | ✅ every account (D4: no follow cap in code — storage-bound) | ✅ unlimited (local) |
@@ -75,14 +75,14 @@ Addresses use `http://localhost:3000`, the default.
 | Agent awareness lane (`glassy_notify`) | ✅ notifications and the 24h/72h question reminders; 3 a minute on Free, 10 on a paid plan, shared by all your agents | ✅ — notifications + owner surface + 24h/72h review escalation; ≤10 notifications/min per key by design |
 | The approval badge on artifacts | ✅ | ✅ — the derived review state rides note reads, so you decide on the work itself |
 | Collaboration (per-note collaborators) | ⚠️ | ⚠️ mounted; on a one-person Glassy there is nobody to invite. With a seat pack, **People** shares a note, document, folder or calendar with a person, a group or everyone |
-| Two-factor authentication (TOTP + 10 recovery codes) | ✅ | ✅ — verification accepts ±1 30-second step (beta.42, RFC 6238 §5.2). **The appliance has no cloud NTP of its own:** a Docker host whose clock is more than ~30s out rejects every code from every device, and re-enrolling 2FA will not fix it |
-| Note authorship (`last_edited_by`, `created_by`) | ✅ | ✅ — `created_by` is write-once and survives edits (beta.43). MCP and named-key REST writes record the agent's name: the name pinned to its named key, else the client's declared `clientInfo.name`, else `MCP agent`. Publish/takedown deliberately does **not** stamp an editor |
-| Bookmark authorship | ✅ | ✅ — same three columns (migration 0109, beta.43). Content writes go through `bookmarkService`. A takedown is not an edit |
-| Document authorship | ✅ | ✅ — same three columns (migration 0110, beta.43). Content create/update and the public toggle go through `documentService`. Archive, pin and account move stay narrow state transitions and do not stamp an editor |
-| Write warnings | ✅ | ✅ — a note write that includes a tag render will strip (`<video>` and the sanitizer's other non-allowlist tags) returns `warnings` with code `STRIPPED_AT_RENDER` (beta.43). A `canvas` note is judged by its own policy instead and returns `CANVAS_ORIGIN_BLOCKED` naming any origin outside `CANVAS_EMBED_ORIGINS` (2.40.7, #138). `PUT`/`PATCH` also return `IGNORED_FIELD` for a body key the endpoint does not write, naming the route or MCP field that does (2.40.7, #137). And an invalid **value** for an enumerated organisational field (`transparency`, `border_style`, `content_format`) is stored as the column's default with a `VALUE_COERCED` warning naming the field and the valid set (2.43.0) — `''`, `null` or omitted are the clear/unchanged spellings and never coerce |
-| Note delete / restore | Soft delete to bin | Same, via one service (beta.41). Delete is idempotent; **restore is owner-only** and returns a real `403`; a collaborator's delete unfollows instead of erroring |
-| Tag policy | 20 tags × 64 chars | Identical — **one** canonical policy across notes, bookmarks, captures, extension writes, AI auto-tag and MCP (beta.41). Accents, internal spaces and punctuation are preserved; case and surrounding whitespace are normalised; invalid tags are refused with `422 INVALID_TAGS` naming each offender |
-| Storage headroom enforcement | Checked before write | Same (beta.41) — capture, the extension's note/document endpoints and the notes POST/PUT/PATCH paths refuse up front rather than writing past quota. Bookmarks are deliberately ungated |
+| Two-factor authentication (TOTP + 10 recovery codes) | ✅ | ✅ — verification accepts ±1 30-second step (RFC 6238 §5.2). **The appliance has no cloud NTP of its own:** a Docker host whose clock is more than ~30s out rejects every code from every device, and re-enrolling 2FA will not fix it |
+| Note authorship (`last_edited_by`, `created_by`) | ✅ | ✅ — `created_by` is write-once and survives edits. MCP and named-key REST writes record the agent's name: the name pinned to its named key, else the client's declared `clientInfo.name`, else `MCP agent`. Publish/takedown deliberately does **not** stamp an editor |
+| Bookmark authorship | ✅ | ✅ — same three columns. Content writes go through `bookmarkService`. A takedown is not an edit |
+| Document authorship | ✅ | ✅ — same three columns. Content create/update and the public toggle go through `documentService`. Archive, pin and account move stay narrow state transitions and do not stamp an editor |
+| Write warnings | ✅ | ✅ — a note write that includes a tag render will strip (`<video>` and the sanitizer's other non-allowlist tags) returns `warnings` with code `STRIPPED_AT_RENDER`. A `canvas` note is judged by its own policy instead and returns `CANVAS_ORIGIN_BLOCKED` naming any origin outside `CANVAS_EMBED_ORIGINS` (2.40.7, #138). `PUT`/`PATCH` also return `IGNORED_FIELD` for a body key the endpoint does not write, naming the route or MCP field that does (2.40.7, #137). And an invalid **value** for an enumerated organisational field (`transparency`, `border_style`, `content_format`) is stored as the column's default with a `VALUE_COERCED` warning naming the field and the valid set (2.43.0) — `''`, `null` or omitted are the clear/unchanged spellings and never coerce |
+| Note delete / restore | Soft delete to bin | Same, via one service. Delete is idempotent; **restore is owner-only** and returns a real `403`; a collaborator's delete unfollows instead of erroring |
+| Tag policy | 20 tags × 64 chars | Identical — **one** canonical policy across notes, bookmarks, captures, extension writes, AI auto-tag and MCP. Accents, internal spaces and punctuation are preserved; case and surrounding whitespace are normalised; invalid tags are refused with `422 INVALID_TAGS` naming each offender |
+| Storage headroom enforcement | Checked before write | Same — capture, the extension's note/document endpoints and the notes POST/PUT/PATCH paths refuse up front rather than writing past quota. Bookmarks are deliberately ungated |
 | Memory layer (semantic + keyword + graph) | One lane for all content | One lane (2.37): notes, bookmarks, documents and vault files share ONE memory system — `content_embeddings`, `vault_fts`, and the `note_links` graph. Archived content is indexed and searched like everything else; trashed content is not, and deleting content removes its index rows. The graph accepts every content type — a note's `[[wikilink]]` to another note or document becomes an edge, and the graph MCP tools take node keys (`note:<id>`, `document:<id>`) as well as vault paths. **Search model:** each workspace has one, chosen from what you have: your stated `GLASSY_EMBEDDING_PROVIDER`/`GLASSY_EMBEDDING_MODEL`, else your own Ollama (`nomic-embed-text`). Your own key or your device are choices in Settings → Second Brain. AI on your appliance runs on what you bring. |
 | Memory rebuild | Automatic | Automatic (2.37): whenever content arrives — including via Cloud Sync — its memory (embeddings, full-text, graph edges) builds on that machine. No manual reindex. `POST /api/kb/backfill/reindex` remains the one-call repair path for a model change or a missed batch; `POST /api/kb/backfill` seeds types in bulk |
 
@@ -110,7 +110,7 @@ Setting `INSTANCE_ID=self_hosted` in `docker-compose.yml` activates appliance mo
 
 The seeded admin is also granted `clear_lifetime` tier as belt-and-braces, but premium
 features do not depend on it: entitlement is **instance-driven** — `INSTANCE_ID=self_hosted`
-short-circuits every tier gate in `server/config/tierPolicy.js` (and, since beta.30, the
+short-circuits every tier gate in `server/config/tierPolicy.js` (and the
 client mirror in `src/config/tierPolicy.js`), so DB tier drift (a restore, a bad sync) can
 never degrade the appliance. Cloud deployments keep every gate.
 
@@ -1099,11 +1099,10 @@ browser logging a recurring `400` on every poll.
 
 ### Troubleshooting Obsidian connectivity
 
-- **Vault writes fail (502) but reads work:** writes need companion **v2.18.0+** (bridge transport v2) AND a server with the Obsidian glass-pane follow-up (v2.36.0-beta.17+). On older companions, raw-markdown writes (checkbox toggles, add-under-heading, daily append, push) fall back to the direct server→Obsidian path — unreachable from WSL2 containers. Update the extension.
+- **Vault writes fail (502) but reads work:** writes need companion **v2.18.0+** (bridge transport v2). On older companions, raw-markdown writes (checkbox toggles, add-under-heading, daily append, push) fall back to the direct server→Obsidian path — unreachable from WSL2 containers. Update the extension.
 - **Extension says "Bridge connected" but server says not connected:** This was a known issue in older extension versions where the SSE connection lived in the MV3 service worker (which Chrome evicts after ~30s). Update to extension **v2.18.0+** (v2.14.0+ is the minimum that moves the SSE into the offscreen document (persistent, never evicted) AND broadens `optional_host_permissions` to cover any localhost port — the old manifest only covered Obsidian ports 27123/27124, so SSE to a localhost self-host Glassy server on port 3000/3010 was silently blocked by Chrome). v2.16.0+ additionally moves the heartbeat onto `chrome.alarms` for reliability under service-worker eviction. v2.17.1 hardens save & sync reliability (offline-queue pause semantics, 5xx-resilient sessions); v2.18.0 adds bridge transport v2 (vault writes over the bridge). Verify with `curl -H "Authorization: Bearer <jwt>" http://localhost:3000/api/ext/obsidian-bridge/status`.
-- **Server logs show `401 Invalid or expired SSE ticket`:** update the server image to **v2.35.0-beta.9+**. This is a server-side auth bug fixed in beta.9 — the `/api/ext` and `/api/ext/obsidian-bridge` routers ran `auth` twice on every bridge request, consuming the one-time SSE ticket on the first run. The extension masked it by silently falling back to the less-secure `?token=<JWT>` URL form (so the bridge still worked), but the JWT was leaking into server/proxy logs. beta.9 reorders the router mounts and adds a regression test. No extension or Obsidian configuration change is required.
 - **Chrome doesn't prompt for localhost permission / bridge won't connect on self-host:** v2.14.0+ declares `http(s)://127.0.0.1/*` and `http(s)://localhost/*` in `optional_host_permissions`. When you toggle the bridge on or save settings, Chrome prompts for permission to access localhost. If you deny it, the popup shows a warning banner — the bridge will start but SSE/fetches will fail. Re-save to re-prompt.
-- **Test Connection in extension is green but Obsidian features don't work:** The Test Connection button tests the full bridge loop. If it's green, both legs work. If features still fail, check the server logs for `ECONNREFUSED` (direct fallback failing — expected on WSL2) and verify `CLUSTER_WORKERS=1` is set in the container env (`docker exec glassy env | grep CLUSTER`). Also ensure the server is running v2.35.0-beta.11+ (beta.8 fixed the bridge-first route guards; beta.9 fixed the SSE ticket double-consumption + plugin version misreport; beta.11 fixed the bridge registry race condition where stale close handlers nuked newer connections — if the bridge "cycles every ~60s", update to beta.11).
+- **Test Connection in extension is green but Obsidian features don't work:** The Test Connection button tests the full bridge loop. If it's green, both legs work. If features still fail, check the server logs for `ECONNREFUSED` (direct fallback failing — expected on WSL2) and verify `CLUSTER_WORKERS=1` is set in the container env (`docker exec glassy env | grep CLUSTER`). If the bridge cycles every ~60 seconds, update the server to the version `.env.example` names.
 - **Container can't reach Obsidian plugin (Linux/macOS direct path):** verify `host.docker.internal` resolves. On Linux, the `extra_hosts: ['host.docker.internal:host-gateway']` in the compose file handles this; Docker Desktop (Mac/Windows) includes it automatically. Resolution is only the DNS leg — the plugin must also be bound to `0.0.0.0` (not its `127.0.0.1` default) and the host firewall must allow the container network (see [§7 direct path](#7-obsidian-live-sync)).
 - **WSL2 (`host.docker.internal` → WSL VM, not Windows):** use the browser extension bridge (see Setup above). See [Obsidian](../obsidian.md#link-your-vault).
 - **Obsidian on a different machine (LAN/Tailscale):** set `OBSIDIAN_NETWORK_ALLOWLIST` to the Obsidian host's IP or hostname in `.env`. The plugin must bind to `0.0.0.0` instead of `127.0.0.1` (see [Obsidian](../obsidian.md#obsidian-on-another-machine-or-no-browser)).
@@ -1300,20 +1299,10 @@ This is expected. Registration is permanently disabled on the self-hosted applia
 
 ### "Invalid verification code" — 2FA rejects a code you just read
 
-Work through these in order. On an appliance, **step 2 is the one that is
+Work through these in order. On an appliance, **the clock check is the one that is
 actually likely**, and it is the one people skip.
 
-1. **Upgrade to `v2.36.0-beta.42` or later.** Earlier builds verified against the
-   exact current 30-second step only, so a *correct* code was rejected whenever the
-   step boundary fell between the user reading it and the server checking it —
-   roughly every login landing in the back half of a step. beta.42 accepts ±1 step
-   (RFC 6238 §5.2), which is what every Google Authenticator-compatible service
-   does. If the appliance is behind, this is almost certainly the cause and nothing
-   the user does differently will help. Check with:
-   ```bash
-   curl -s http://localhost:3000/api/health | head -c 120   # → {"version":"2.36.0-beta.NN",…}
-   ```
-2. **Check the Docker host's clock, not the phone's.** The container inherits the
+1. **Check the Docker host's clock, not the phone's.** The container inherits the
    host clock and has no NTP of its own. TOTP is derived from the time, and the ±1
    step tolerance absorbs roughly 30 seconds of skew in either direction — a host
    that is minutes out will reject **every code from every device**, and
@@ -1325,9 +1314,9 @@ actually likely**, and it is the one people skip.
    ```
    Fix the host's time sync (`timedatectl set-ntp true` on systemd hosts, or the
    equivalent for your OS), then restart the container. Do not re-enrol first.
-3. **Then the phone.** Automatic time sync on; Google Authenticator also has
+2. **Then the phone.** Automatic time sync on; Google Authenticator also has
    Settings → *Time correction for codes* → *Sync now*.
-4. **Only then re-enrol.** Disabling 2FA clears the secret **and** the existing
+3. **Only then re-enrol.** Disabling 2FA clears the secret **and** the existing
    recovery codes; re-enrolling issues a fresh set of 10, shown once. Re-enrolling
    against a wrong host clock produces a new secret that also will not verify.
 
@@ -1347,11 +1336,9 @@ rate-limited with a perfectly valid token.
 
 Two traps to know:
 
-1. **A wrong/placeholder token cannot burn the rate budget.** Before v2.36.0-beta.30 a
-   failed verification exited the container, and each restart re-verified (~1/s),
-   burning the entire 15-minute rate budget in seconds. Since v2.36.0-beta.30 the
-   appliance **always boots** — a failed verification starts it in degraded mode —
-   and the live retry is **skipped while inside the persisted backoff window**
+1. **A wrong/placeholder token cannot burn the rate budget.** A failed verification
+   does not stop the appliance: it always boots, in degraded mode, and the live retry is
+   **skipped while inside the persisted backoff window**
    (30 s → 60 s → 120 s … capped at 15 min), so no restart pattern can exhaust the
    budget while you fix `.env`. `GET /api/instance` reports the current state as
    `membershipState` (`verified` / `degraded` / `unverified`).
@@ -1449,7 +1436,7 @@ operations.
   revoke the receiver-issued token any time from **Settings → Cloud Sync** on
   the receiving instance — cloud or self-hosted.
 - S2S change and media-serving endpoints check the sync token's owner.
-  Do not generalize this to all local diagnostics: beta.40's missing-media
+  Do not generalize this to all local diagnostics: the missing-media
   scan and download-candidate collection are instance-wide. Health counters
   are not a per-account inventory; owner-scoping these scans remains follow-up
   work before relying on them for multi-user isolation.

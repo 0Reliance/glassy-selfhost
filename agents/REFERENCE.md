@@ -570,8 +570,7 @@ a design doc, a diagnostic report, a code-review summary:
    app's own publish button — on this appliance it is always allowed). Making something public
    changes who can see it: ask the person first.
 2. Open the browser AT the note: `#/w/<owner-slug>/<noteId>`. The signed-in
-   owner lands directly on your work (beta.36 fixed the private-instance
-   owner-view); an anonymous visitor is redirected to sign-in first and
+   owner lands directly on your work; an anonymous visitor is redirected to sign-in first and
    returned to the note afterwards.
 
 A `canvas` note renders on this route as of **2.40.7** — before that the window
@@ -658,7 +657,7 @@ are a separate store you reach with `glassy_search` / `glassy_remember` / `glass
 `glassy_note_*`. Use this section only when the operator already lives in Obsidian; if you
 are using Glassy *instead of* Obsidian, skip it — your vault is Glassy itself.
 
-Two paths exist, both verified connected in beta.42:
+Two paths exist:
 
 1. **Direct REST** — Glassy ↔ Obsidian Local REST API plugin
    (`http://127.0.0.1:27123` by default). Fast, works when Obsidian is
@@ -914,9 +913,8 @@ observable behaviour in the numbered ways below.
 
 `glassy_note_update` stamps `last_edited_by` with **your agent name**: the name pinned to
 your named key, or, with the shared instance key, the client name you declared (and
-`MCP agent` when there is none). Before beta.41 an agent's edit was indistinguishable from
-the operator's own, so a human would open a note and find prose they did not write with no
-way to tell where it came from. If you are asked "who changed this?", the answer is now on the row.
+`MCP agent` when there is none). A human who opens a note can tell which agent wrote what.
+If you are asked "who changed this?", the answer is on the row.
 
 Publishing is deliberately **not** attributed: `is_public` toggles (yours or a
 moderator's) move the flag and the sync cursor only, so a takedown never credits
@@ -1119,12 +1117,9 @@ stored as sent" without reading back — and note that a scope mismatch is now
 distinguishable from success rather than reporting a hollow `updated: 1`.
 
 ### 5. New notes are visible to incremental sync immediately
-`createNote` stamps `updated_at`. Before beta.41 a freshly created note had a
-NULL `updated_at`, so it was invisible to `updated_at > @since` delta queries and
-sorted last in every "recently updated" read path. Two further write sites stored
-SQLite's `datetime('now')` (space-separated) into an ISO-`T` column, and a space
-sorts before `T` — those notes read as *older* than same-day ISO stamps. If your
-agent polls for recent changes, a note created seconds ago now appears.
+A note you create carries an `updated_at` right away, so it shows in `updated_at > @since` delta
+queries and in every "recently updated" read. If your agent polls for recent changes, a note
+created seconds ago appears.
 
 ### The unfinished-work flag (`needs_review`)
 
@@ -1321,7 +1316,7 @@ Facts that make the recipe work, in case the fields are already filled oddly:
   `embeddingHealth` (`ok`, `totalRows`, `offReferenceRows`, `staleRows`,
   `runtimeMismatchedRows`). Check it after any model change.
 - Changing `OLLAMA_EMBEDDING_MODEL` orphans stored vectors (dimension drift;
-  beta.37's write guard answers such writes with 409
+  a write guard answers such writes with 409
   `EMBEDDING_DIMENSION_MISMATCH`). The recovery is one call:
   `POST /api/kb/backfill/reindex` with body `{"confirm": true}` — clears all
   embedding tables + the sync ledger and rebuilds. Live result on a real
@@ -1372,18 +1367,9 @@ sync health, so a nonzero value is the thing to look at before concluding
 - **Port:** 3000 unless the person set `APP_PORT`. Inside the container the app listens on 8080; you never call that from outside.
 - **Updates:** pinned `GLASSY_TAG` (the release named at the top of this brief); do not float
   `latest` on self-host (it is the hosted build and omits self-host
-  features). **Three version numbers have no image and must
-  never be pinned:** `v2.36.0-beta.41` (its tag push landed inside a transient
-  Actions outage, and beta.42 contains all of beta.41's work plus the TOTP
-  fix), `v2.39.0` (prepared as a release and deliberately not launched — its
-  canvas and bulk-ingest work shipped in `v2.40.0`) and `v2.40.1` (never tagged;
-  its work shipped in `v2.40.2`). Pin a version the registry actually has; `.env.example` always names one.
-- **Sign-in with 2FA:** beta.42 widened TOTP acceptance from the exact 30-second
-  step to ±1 step, so a code stays valid ~90s. Before beta.42 a *correct* code
-  was rejected whenever the step boundary fell between reading it and submitting
-  it. If you drive a browser login against an older appliance and see "Invalid
-  verification code" for a code you just read, that is the bug — wait for the
-  next code rather than concluding the secret is wrong.
+  features). Pin a version the registry actually has; `.env.example` always names one.
+- **Sign-in with 2FA:** a code the clock rejects usually means the machine's clock is off. See
+  [TROUBLESHOOT.md](TROUBLESHOOT.md#4-signing-in).
 - **After any upgrade, close and reopen the Glassy tab (or hard-refresh).**
   The PWA service worker + cached shell live in the browser, not the
   container — an already-open tab keeps enforcing the OLD page's security

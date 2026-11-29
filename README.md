@@ -15,6 +15,8 @@ disk.
 
 This repository installs it. One container, about ten minutes.
 
+Want to see it first? [Watch the overview](https://www.youtube.com/watch?v=Hk4TUCNeCH0) (6 minutes 34 seconds).
+
 [Install](#install) · [What you get](#what-you-get-here) · [What you take on](#what-you-take-on) · [When you want more](#when-you-want-more) · [For AI agents](#for-ai-agents) · [Guides](#guides)
 
 ## Install
@@ -144,13 +146,16 @@ Connecting an assistant yourself takes a minute: [Agents in your Glassy](docs/ag
 | Keep a second copy in sync | [docs/cloud-sync.md](docs/cloud-sync.md) |
 | Run two Glassys of my own, with no Glassy server between them | [PAIRING.md](PAIRING.md) |
 | Back up and restore | [docs/backups.md](docs/backups.md) |
+| Move to another machine, or remove Glassy | [docs/remove-or-move.md](docs/remove-or-move.md) |
 | Update, or see what changed | [docs/upgrade.md](docs/upgrade.md), [docs/whats-new.md](docs/whats-new.md) |
 | Sort out my account or a forgotten password | [docs/accounts.md](docs/accounts.md) |
 | Fix a problem | `./doctor.sh`, then [docs/troubleshooting.md](docs/troubleshooting.md) |
 | Know what is private | [docs/security.md](docs/security.md) |
 
 Learn Glassy itself, step by step, at [learn.glassy.fyi](https://learn.glassy.fyi). The full
-product documentation is at [docs.glassy.fyi](https://docs.glassy.fyi).
+product documentation is at [docs.glassy.fyi](https://docs.glassy.fyi). Every film is on
+[glassy.fyi/watch](https://www.glassy.fyi/watch) and on [YouTube](https://www.youtube.com/@ZeroReliance).
+To save pages from your browser into this Glassy, add [Glassy Capture](https://github.com/0Reliance/glassy-companion).
 
 ## Help
 
