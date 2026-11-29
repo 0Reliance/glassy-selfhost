@@ -149,6 +149,13 @@ defines no kinds of people or groups; use the names the admin chose.
   or removed before you finish.
 - **One agent, one key.** If you start other agents, each needs its own named key from the person.
 
+## Ready-made work
+
+When the person wants a structure for something (a paper trail, renewals, a continuity file, a
+first 90 days, a learning map), look in the [skills library](https://github.com/0Reliance/glassy-skills)
+first: each template has the prompt to follow, a board page and a test record. Its
+`capabilities.json` lists every tool, where it runs and its required parameters.
+
 ## Stop and ask
 
 - Before deleting or overwriting anything the person wrote.

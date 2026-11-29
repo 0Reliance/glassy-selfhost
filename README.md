@@ -156,6 +156,9 @@ Learn Glassy itself, step by step, at [learn.glassy.fyi](https://learn.glassy.fy
 product documentation is at [docs.glassy.fyi](https://docs.glassy.fyi). Every film is on
 [glassy.fyi/watch](https://www.glassy.fyi/watch) and on [YouTube](https://www.youtube.com/@ZeroReliance).
 To save pages from your browser into this Glassy, add [Glassy Capture](https://github.com/0Reliance/glassy-companion).
+For ready things to do with it, the [skills library](https://github.com/0Reliance/glassy-skills) has
+[self-reliance templates](https://learn.glassy.fyi/templates) (a paper trail, renewals, a continuity
+file, your first 90 days and more), workflows, and the prompts your agent follows for each.
 
 ## Help
 
