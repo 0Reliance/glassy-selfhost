@@ -280,13 +280,13 @@ approximate. This table is checked against the tool registry on every release.
 | Search & retrieval | `glassy_search`, `glassy_obsidian_query`, `glassy_get_recent`, `glassy_get_backlinks`, `glassy_get_forward_links` |
 | Memory (durable, yours) | `glassy_remember`, `glassy_recall` |
 | Notes | `glassy_list_notes`, `glassy_read_note`, `glassy_note_create`, `glassy_note_update`, `glassy_note_delete` |
-| Documents (long-form) | `glassy_list_documents`, `glassy_read_document`, `glassy_create_document`, `glassy_update_document`, `glassy_delete_document` |
+| Documents (long-form; list by exact `tag`, a page at a time with `offset`) | `glassy_list_documents`, `glassy_read_document`, `glassy_create_document`, `glassy_update_document`, `glassy_delete_document` |
 | Ask the owner | `glassy_request_review`, `glassy_get_review`, `glassy_withdraw_review`, `glassy_report_review_outcome` (on cloud, limited by plan: open questions at once and new ones an hour) |
 | Obsidian Vault (live files) | `glassy_vault_read`, `glassy_vault_append` |
 | Knowledge graph | `glassy_graph_context`, `glassy_find_paths`, `glassy_get_orphans`, `glassy_get_central_notes`, `glassy_graph_stats` |
-| Captures | `glassy_add_capture`, `glassy_capture_voice` |
+| Captures | `glassy_add_capture`, `glassy_capture_voice` (read a memo's whole transcript with `glassy_read_note`, delete it with `glassy_note_delete`, by its id) |
 | Bookmarks | `glassy_bookmark_update`, `glassy_bookmark_delete` |
-| Schedule | `glassy_get_schedule`, `glassy_create_event`, `glassy_update_event`, `glassy_delete_event`, `glassy_find_free_slots` (always on a self-host; on Glassy's cloud only for a paid plan, otherwise an error that says so) |
+| Schedule (times come back with `start_local`, `end_local` and `time_zone`) | `glassy_get_schedule`, `glassy_create_event`, `glassy_update_event`, `glassy_delete_event`, `glassy_find_free_slots` (always on a self-host; on Glassy's cloud only for a paid plan, otherwise an error that says so) |
 | Tags / folders | `glassy_get_tags`, `glassy_get_folders` |
 | Proxy | `glassy_obsidian_proxy` |
 | Awareness & digests | `glassy_notify` (≤10 a minute on a self-host; on Glassy's cloud 3 a minute on Free and 10 on a paid plan, shared by all the person's agents; with `audience`, to people, self-host only), `glassy_create_digest` |
@@ -430,8 +430,10 @@ work — do not invent a stand-in MCP server behind `obsidian_url`. `GET /api/ca
 
 **Memory:** `glassy_remember` stores a durable memory (a note tagged
 `agent-memory`, authored by YOUR pinned identity, in your own space); `glassy_recall` retrieves it
-(`scope: 'mine'` is your memories only; `scope: 'all-agents'` sees every agent's).
-Recall before acting on a long-running task — the owner's preferences and
+(`scope: 'mine'` is your memories only; `scope: 'all-agents'` sees every agent's, and each
+result's `storedBy` says which agent stored it). To correct a memory, call `glassy_remember`
+with its `id` and the new `text`; to drop one, its `id` and `forget: true` (it goes to the
+trash). You can change only memories you stored. Recall before acting on a long-running task — the owner's preferences and
 project state live there. **The lifecycle facts that keep the store usable**
 (all measured in the field; none of them said in the tools' names):
 
@@ -851,6 +853,8 @@ while you wait:
 2. Poll `glassy_get_review` with the returned `id`. `status` stays `open` until
    the owner clicks a choice; then it is `answered` with `answer_choice`,
    `answer_comment` (optional), `answered_by` and `answered_at`.
+   Call `glassy_get_review` with no `id` to list the questions you asked (`status`
+   `open` by default), so a lost id never makes you ask the same thing twice.
 3. `glassy_withdraw_review` if the question no longer stands. Once the owner has
    answered, withdrawal is refused (`NOT_OPEN`) — their answer stands.
 
