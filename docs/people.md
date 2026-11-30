@@ -117,7 +117,7 @@ and it leaves their lists.
 - **A note or board:** open it, choose the collaborator button, then **Share with people**.
 - **A document:** the people button at the top of the document.
 - **A shared calendar:** share it once, and people you give edit access add events to it from
-  their own calendar. Events can say who they're for, and each person's colour shows on the
+  their own calendar. Events can say who they're for, and each person's color shows on the
   calendar.
 - Choose **Can edit** or **Can read**. Reading means they open it but don't change it.
 

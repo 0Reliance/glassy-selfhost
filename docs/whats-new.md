@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.68.1 | 2026-11-30 | A clearer sign-up page, plainer Import and export buttons, and no "beta" on Self-Host |
 | v2.68.0 | 2026-11-30 | Listen: record from any page and take notes beside it |
 | v2.67.4 | 2026-11-28 | Agent dispatch knows your agents have keys |
 | v2.67.3 | 2026-11-27 | Agent Review and Agent access say what they mean |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.65.11 | 2026-11-09 | Connect an app in four steps |
 | v2.65.10 | 2026-11-09 | Real agent sessions guard every build |
 | v2.65.9 | 2026-11-09 | Setup snippets that match each app, checked every build |
-| v2.65.8 | 2026-11-09 | Your agents finish what they start, and show how well they work |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.

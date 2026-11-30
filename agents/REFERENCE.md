@@ -341,7 +341,7 @@ never a member's private notes, and you never sign in as a member.
 **Managing people (self-host).** An admin can let their own agent manage people with the same
 powers the admin has: in People → Agents, an admin allows it for a key that belongs to an admin
 (a member's key can never have it, and it ends when the key's owner stops being an admin). Each
-admin tool takes an `action`: `glassy_admin_people` (list, update a name, options or colour, make an
+admin tool takes an `action`: `glassy_admin_people` (list, update a name, options or color, make an
 admin a member, remove, departures, bring_back, close, reopen, export, delete_for_good),
 `glassy_admin_invites` (list, create as a member with options, groups and a starting setup, and get back `link` to send them; revoke; an agent can't invite an admin), `glassy_admin_groups` (list, create, rename,
 set_members, delete), `glassy_admin_setups` (list, save, apply, delete), `glassy_admin_seats`,
@@ -381,7 +381,7 @@ names the admin chose, and ask them when you need one that doesn't exist yet.
    invite works once, holds a seat while it is open, and expires after 14 days; `revoke`
    withdraws it. You can't invite an admin.
 4. **Settle them in.** After they join, `glassy_admin_people` `update` changes their name,
-   colour or options; `glassy_admin_groups` `set_members` says exactly who is in a group (send
+   color or options; `glassy_admin_groups` `set_members` says exactly who is in a group (send
    everyone who should be in it, not only the newcomer); `glassy_admin_setups` `apply` gives
    them a starting setup.
 5. **Day to day.** Share, assign, ask and notify with the people tools above, naming the member
@@ -645,7 +645,7 @@ for a route that already shipped.
 
 ### Before you file an issue
 
-Run a **premise-check** first: confirm the behaviour against the live manifest and
+Run a **premise-check** first: confirm the behavior against the live manifest and
 the brief before filing, and say which surface you measured and what you expected. A
 report that a feature "does not exist" when it is merely undiscoverable re-opens
 already-shipped work; a "bug" that is a working-as-designed boundary is a design
@@ -740,7 +740,7 @@ a copy. `glassy_upload_image` returns this address as `canvasUrl`, and a `/uploa
 board is rewritten to it when the board renders.
 
 Since 2.66.0 uploaded files open only for people who should see them (avatars, banners and
-anything on a public item stay open; a self-host can restore the old behaviour with
+anything on a public item stay open; a self-host can restore the old behavior with
 `UPLOADS_PUBLIC=true`). The board lane follows the same rule: the board adds a token for the
 signed-in viewer, and a picture shows to someone who can open that board when it was attached
 to that board by the board's owner. Upload the picture with the key of the account the board
@@ -819,7 +819,7 @@ are fixed:
   message listeners compare origins and an opaque origin matches neither. `capabilities.renderers.canvas.inlineScript`
   publishes all of this, including `sandboxOrigin: "opaque"`.
 
-If you designed around the 2.40.6 behaviour — baked-in snapshots because script would not run — that
+If you designed around the 2.40.6 behavior — baked-in snapshots because script would not run — that
 workaround still works, but it is no longer required.
 
 > **Corrected 2026-09-29:** this section previously understated the renderer
@@ -911,7 +911,7 @@ Two additions let a review carry a time dimension and close the loop in *history
 
 Every note create and every note content update now goes through one server
 service (`noteService`). For an agent this is not internal tidiness — it changed
-observable behaviour in the numbered ways below.
+observable behavior in the numbered ways below.
 
 ### 1. Your edits are attributed
 
@@ -992,7 +992,7 @@ plain "no results".
 
 ### Which fields an agent can write
 
-`glassy_note_update` accepts the full organisational field set REST PATCH writes — `title`,
+`glassy_note_update` accepts the full organizational field set REST PATCH writes — `title`,
 `content`, `tags`, `color`, `images`, `items`, `pinned`, `timestamp`, `show_border`,
 `border_style`, `transparency`, `content_format`, `is_public`, `is_hidden`,
 `reminder_at`, `background_image`, `needs_review`, `archived`. Three REST columns are
@@ -1076,7 +1076,7 @@ the AI auto-tag lane had a third, different policy again. Now there is one:
 
 So `Résumé` stays `résumé` — it no longer becomes `rsum` — and `release notes`
 keeps its space instead of becoming `releasenotes`. **If your agent
-pre-normalised tags to survive the old stripper, stop:** double-normalising is
+pre-normalized tags to survive the old stripper, stop:** double-normalizing is
 harmless for case but you may now be mangling tags that would have survived
 intact.
 
@@ -1108,7 +1108,7 @@ extension endpoints alike:
   "rejected": [{ "value": "…", "reason": "longer than 64 characters" }],
   "accepted": ["the", "tags", "that", "passed"],
   "limits": { "maxTags": 20, "maxLength": 64 },
-  "hint": "Tags must be non-empty strings without control characters. Case and surrounding whitespace are normalised automatically."
+  "hint": "Tags must be non-empty strings without control characters. Case and surrounding whitespace are normalized automatically."
 }
 ```
 

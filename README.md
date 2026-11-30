@@ -1,6 +1,6 @@
 # Glassy Self-Host
 
-[![Version](https://img.shields.io/badge/version-v2.68.0-2dd4bf?style=flat-square)](https://github.com/0Reliance/glassy-selfhost/releases)
+[![Version](https://img.shields.io/badge/version-v2.68.1-2dd4bf?style=flat-square)](https://github.com/0Reliance/glassy-selfhost/releases)
 [![Runs on Docker](https://img.shields.io/badge/runs%20on-Docker-0c0c14?style=flat-square)](docs/install.md)
 [![For AI agents](https://img.shields.io/badge/for%20AI%20agents-AGENTS.md-6a82ff?style=flat-square)](AGENTS.md)
 [![License: MIT](https://img.shields.io/badge/installer-MIT-94a3b8?style=flat-square)](LICENSE)
@@ -177,10 +177,10 @@ are licensed under the **MIT License**.
 
 The Glassy application image (`ghcr.io/0reliance/glassy-dash`) pulled by these compose files is
 separately licensed under the **Business Source License 1.1** (BSL 1.1) by Poziverse, LLC.
-One person may run it free for their own personal, non-commercial use. An organisation, or any
+One person may run it free for their own personal, non-commercial use. An organization, or any
 commercial use, needs a [seat pack](https://www.glassy.fyi/seat-packs) for the people it covers.
 Offering it to others as a hosted service, or reselling it, needs a separate agreement. The
-licence for each version becomes **AGPL-3.0** three years after that version's release (versions
+license for each version becomes **AGPL-3.0** three years after that version's release (versions
 released before 1 December 2026 keep 13 July 2027).
 
 For commercial licensing: hello@glassy.fyi

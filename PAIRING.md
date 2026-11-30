@@ -126,8 +126,8 @@ variable names the peer, the other names the oracle.
 
 ## The honest part
 
-- **Perpetual for beta and v1 buyers.** Future sales of the Pair may be
-  term-licensed after v1. Existing grants are never revoked and never touched.
+- **Yours to keep if you bought before 1 December 2026.** Future sales of the Pair may be
+  term-licensed. Existing grants are never revoked and never touched.
 - **We never reach into running systems.** A pair you have configured keeps
   running whether or not your membership is active — we cannot stop it and we
   would not.

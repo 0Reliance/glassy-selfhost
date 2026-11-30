@@ -64,7 +64,7 @@ Addresses use `http://localhost:3000`, the default.
 | Telemetry (Sentry) | ✅ | ❌ not initialised |
 | Sub-accounts (multiple workspaces, one owner) | ✅ | ✅ |
 | People (several people on one Glassy: invites, admins and members, groups, starting setups, shared devices and screens, closed accounts) | ❌ one person per account | ✅ with a seat pack — **People** in the sidebar, `/api/people`, the `glassy_admin_*` tools ([People](../people.md), [section 4](#4-account-management-sub-accounts)) |
-| Uploaded pictures and files | Open only to people who should see them | Same (2.66.0): the owner, people who can open an item they were added to, and anyone for avatars, banners and public items. `UPLOADS_PUBLIC=true` restores the older open behaviour ([section 10](#10-security-hardening)) |
+| Uploaded pictures and files | Open only to people who should see them | Same (2.66.0): the owner, people who can open an item they were added to, and anyone for avatars, banners and public items. `UPLOADS_PUBLIC=true` restores the older open behavior ([section 10](#10-security-hardening)) |
 | Linked accounts (cross-user email linking) | ✅ | ❌ disabled |
 | Public Window (publish to the web) | ✅ | ✅ — resolves from the appliance's own origin; private mode still guards anonymous access, and the signed-in owner views their own window (session attached client-side) |
 | Social previews (OG tags on `/w/:slug`) | ✅ | ✅ mounted, 401 to anonymous crawlers — private mode is enforced before the User-Agent branch |
@@ -79,7 +79,7 @@ Addresses use `http://localhost:3000`, the default.
 | Note authorship (`last_edited_by`, `created_by`) | ✅ | ✅ — `created_by` is write-once and survives edits. MCP and named-key REST writes record the agent's name: the name pinned to its named key, else the client's declared `clientInfo.name`, else `MCP agent`. Publish/takedown deliberately does **not** stamp an editor |
 | Bookmark authorship | ✅ | ✅ — same three columns. Content writes go through `bookmarkService`. A takedown is not an edit |
 | Document authorship | ✅ | ✅ — same three columns. Content create/update and the public toggle go through `documentService`. Archive, pin and account move stay narrow state transitions and do not stamp an editor |
-| Write warnings | ✅ | ✅ — a note write that includes a tag render will strip (`<video>` and the sanitizer's other non-allowlist tags) returns `warnings` with code `STRIPPED_AT_RENDER`. A `canvas` note is judged by its own policy instead and returns `CANVAS_ORIGIN_BLOCKED` naming any origin outside `CANVAS_EMBED_ORIGINS` (2.40.7, #138). `PUT`/`PATCH` also return `IGNORED_FIELD` for a body key the endpoint does not write, naming the route or MCP field that does (2.40.7, #137). And an invalid **value** for an enumerated organisational field (`transparency`, `border_style`, `content_format`) is stored as the column's default with a `VALUE_COERCED` warning naming the field and the valid set (2.43.0) — `''`, `null` or omitted are the clear/unchanged spellings and never coerce |
+| Write warnings | ✅ | ✅ — a note write that includes a tag render will strip (`<video>` and the sanitizer's other non-allowlist tags) returns `warnings` with code `STRIPPED_AT_RENDER`. A `canvas` note is judged by its own policy instead and returns `CANVAS_ORIGIN_BLOCKED` naming any origin outside `CANVAS_EMBED_ORIGINS` (2.40.7, #138). `PUT`/`PATCH` also return `IGNORED_FIELD` for a body key the endpoint does not write, naming the route or MCP field that does (2.40.7, #137). And an invalid **value** for an enumerated organizational field (`transparency`, `border_style`, `content_format`) is stored as the column's default with a `VALUE_COERCED` warning naming the field and the valid set (2.43.0) — `''`, `null` or omitted are the clear/unchanged spellings and never coerce |
 | Note delete / restore | Soft delete to bin | Same, via one service. Delete is idempotent; **restore is owner-only** and returns a real `403`; a collaborator's delete unfollows instead of erroring |
 | Tag policy | 20 tags × 64 chars | Identical — **one** canonical policy across notes, bookmarks, captures, extension writes, AI auto-tag and MCP. Accents, internal spaces and punctuation are preserved; case and surrounding whitespace are normalised; invalid tags are refused with `422 INVALID_TAGS` naming each offender |
 | Storage headroom enforcement | Checked before write | Same — capture, the extension's note/document endpoints and the notes POST/PUT/PATCH paths refuse up front rather than writing past quota. Bookmarks are deliberately ungated |
@@ -92,7 +92,7 @@ Addresses use `http://localhost:3000`, the default.
 
 Setting `INSTANCE_ID=self_hosted` in `docker-compose.yml` activates appliance mode: one owner by default, and as many people as a seat pack allows. The following gates are **enforced server-side** and cannot be overridden by environment variables:
 
-| Gate | Behaviour |
+| Gate | Behavior |
 |---|---|
 | `/api/auth/register` | 403 — `SEAT_LIMIT` once the seat pack's cap is reached (one seat, the owner, when there is no pack), otherwise "New account creation is currently disabled" because `allowNewAccounts` is forced off at every boot. People join through an admin's invite (`/api/people`). |
 | `/api/commerce/*` and `/api/stripe/*` | Routes not mounted → 404. |
@@ -226,7 +226,7 @@ is displayed — only its bcrypt hash lives in the local database.
 
 If you are locked out and the file fallback is gone, see [Account recovery](#5-account-recovery-lost-password).
 
-### Admin seeding behaviour
+### Admin seeding behavior
 
 The seed only runs when no `users` row exists with `is_admin=1`. On subsequent boots it is a no-op — your admin account (and any changes you made to it) is preserved.
 
@@ -838,7 +838,7 @@ against their sources by tests that parse the source files (`safe-markdown.js`,
 `keep.js`, `writing.js`, `AiWritingAssistant.jsx`, `HelpArticle.jsx`), so the
 manifest cannot silently disagree with what the app renders. The canvas origin scan
 is checked more strictly than that: `src/utils/canvasEmbedPolicy.js` is pure, so the
-server mirror is compared to it **behaviourally** over a corpus of snippets
+server mirror is compared to it **behaviorally** over a corpus of snippets
 (`server/tests/utils/canvasOriginScan.test.js`) rather than by parsing text.
 
 ### Ask-and-answer loop for agents
@@ -919,7 +919,7 @@ container*, which is where the server's call comes from.
 ```bash
 curl -sX POST http://localhost:3000/api/agents/<connection-id>/task \
   -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
-  -d '{"task": "Summarise what changed in the vault today"}'
+  -d '{"task": "Summarize what changed in the vault today"}'
 # → { "success": true, "response": "…the model's actual answer…",
 #     "sessionId": "glassy_1727…", "metadata": { "completionId": "chatcmpl-…", … } }
 ```
@@ -938,7 +938,7 @@ curl -sX POST http://localhost:3000/api/agents/<connection-id>/sessions \
 # send a turn; 202 + pendingApproval means an approval is waiting
 curl -sX POST http://localhost:3000/api/agents/sessions/<session-id>/turns \
   -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
-  -d '{"input": "Summarise what changed in the vault today"}'
+  -d '{"input": "Summarize what changed in the vault today"}'
 ```
 
 `sessionId` is the **session key**: pass it back as
@@ -1239,7 +1239,7 @@ image token; and anyone, for avatars, banners and files a public item uses. Anyo
 follows the same rule. A legacy file no item uses opens for any signed-in person while
 `UPLOADS_LEGACY_OPEN` is on (the default; set it to `false` to refuse those).
 
-`UPLOADS_PUBLIC=true` in `.env` restores the older behaviour, in which anyone with a file's exact
+`UPLOADS_PUBLIC=true` in `.env` restores the older behavior, in which anyone with a file's exact
 address could open it. Leave it off on a Glassy reachable from the internet. `/uploads` has **no
 extension allowlist**: it serves whatever is in the data volume, so keep the volume to what Glassy
 put there. `/api/capabilities` reports all of this under `uploads`: `authenticated` (`true`

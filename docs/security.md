@@ -47,7 +47,7 @@ You don't have to. Tailscale gives you Glassy everywhere without it. If you do:
 - **Know how pictures and files are served.** Since 2.66.0 a picture or file you upload opens
   only for people who should see it: you, and people who can open the note or document it was
   added to. Avatars, window banners and anything on a public item stay open to anyone with the
-  address. `UPLOADS_PUBLIC=true` in `.env` brings back the older behaviour, where anyone with a
+  address. `UPLOADS_PUBLIC=true` in `.env` brings back the older behavior, where anyone with a
   file's exact address could open it; leave it off on the internet.
 - **Keep Glassy updated.** See [Update Glassy](upgrade.md).
 
