@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.68.2 | 2026-12-01 | Open the Clear members’ site signed in, and clearer Listen and search |
 | v2.68.1 | 2026-11-30 | A clearer sign-up page, plainer Import and export buttons, and no "beta" on Self-Host |
 | v2.68.0 | 2026-11-30 | Listen: record from any page and take notes beside it |
 | v2.67.4 | 2026-11-28 | Agent dispatch knows your agents have keys |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.65.12 | 2026-11-09 | Claude in Anthropic's cloud can use your notes |
 | v2.65.11 | 2026-11-09 | Connect an app in four steps |
 | v2.65.10 | 2026-11-09 | Real agent sessions guard every build |
-| v2.65.9 | 2026-11-09 | Setup snippets that match each app, checked every build |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.

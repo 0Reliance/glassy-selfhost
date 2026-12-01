@@ -52,6 +52,12 @@ It is long. Open it when you need a detail, not before.
   server, or with their own key. A key can be saved for OpenAI, Google Gemini, Anthropic,
   MiniMax, or any OpenAI-compatible service. `GET /api/capabilities` lists the kinds this
   install accepts. Adding a key spends the person's money: ask first.
+- **Who may run it:** Glassy here is free for one person's personal use. An organization, or any
+  commercial use, needs a seat pack for the people it covers ([license](README.md#license)). If the
+  person is setting it up for a business, tell them before you install.
+- **Ready things to set up:** the public [skills library](https://github.com/0Reliance/glassy-skills)
+  has templates (a renewals list, a paper trail, a continuity file and more), each with the exact
+  steps an agent follows. They are a preview; say so when you offer one.
 - **One command that checks everything:** `./doctor.sh` (add `--json` to read it yourself).
 - **Problems with these instructions:** report them at
   https://github.com/0Reliance/glassy-selfhost/issues with the "Agent report" form.
