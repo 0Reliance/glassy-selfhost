@@ -536,7 +536,7 @@ that shape is written down.
 |---|---|
 | `glassy://tags` | Unified tag cloud across notes, bookmarks, documents and voice — each tag with its count and source types. |
 | `glassy://folders` | Bookmark collections and document folders with item counts: the owner's organizational hierarchy. |
-| `glassy://status` | Knowledge-base health — corpus indexing progress, embedding counts, sync status. **Read this first when search results look thin**; a partially indexed corpus is a data problem, not a query problem. |
+| `glassy://status` | Who you are here (`agent`: your name and whether it is verified), which Glassy this is (`instance`: cloud or self-host, your limits, how publishing works, what Cloud Sync carries), and search health (indexing progress, embedding counts). **Read it at the start of a session, and again when search results look thin**; a partially indexed corpus is a data problem, not a query problem. |
 
 **URI templates (NOT returned by `resources/list` — construct them yourself):**
 

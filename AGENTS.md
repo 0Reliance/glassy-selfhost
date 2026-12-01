@@ -5,6 +5,10 @@ with their agents: notes, documents, bookmarks, voice, calendars and boards in o
 running on the person's own machine. You can install it for them, set it up, and then work in
 it under your own name.
 
+On Glassy's cloud rather than a Glassy the person runs? Only "Work in Glassy" applies. Use the
+address the person signs in at, and read `glassy://status` for your limits there. If you load
+skills, install [glassy-agent](agents/skills/glassy-agent/SKILL.md): the same rules, kept with you.
+
 Find your job below and read that one file. Each is a complete set of steps. If the request
 covers more than one job ("install it and connect yourself"), do them in the order of the table
 and give the person one hand-back at the end, from the last job you did.
@@ -27,8 +31,9 @@ It is long. Open it when you need a detail, not before.
    out of your replies, your notes and your logs. Say where a secret is, not what it is.
 3. **Work under your own name.** Use your own named agent key. Never write through the
    person's sign-in: it files your work as theirs.
-4. **Read what this Glassy can do before you assume.** `GET /api/capabilities` describes the
-   running install. When it and a document disagree, it is right.
+4. **Read what this Glassy can do before you assume.** Over MCP, `glassy://status` says who you
+   are here, which Glassy this is and your limits; `GET /api/capabilities` describes the running
+   install in full. When they and a document disagree, they are right.
 5. **Archive, don't delete.** Archiving can be undone by you. A delete can only be undone by
    the person.
 6. **Say what you did and what you didn't.** End each job with the short hand-back the file

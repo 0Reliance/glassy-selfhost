@@ -1,12 +1,13 @@
 ---
 name: glassy-install
-description: Install Glassy Self-Host on a person's machine with Docker. Use when someone asks you to install, set up or get Glassy running locally, or hands you the glassy-selfhost repository.
+description: Use when someone asks you to install Glassy, set it up on their own machine or get it running locally, or hands you the glassy-selfhost repository. Installs Glassy Self-Host with Docker, asking only for what is theirs to give.
 ---
 
 # Install Glassy for a person
 
-Full steps, with every error and its fix: `agents/INSTALL.md` in the glassy-selfhost
-repository (https://github.com/0Reliance/glassy-selfhost). This is the short form.
+Full steps, with every error and its fix: [INSTALL.md](https://github.com/0Reliance/glassy-selfhost/blob/main/agents/INSTALL.md). This is the
+short form. The commands run in a copy of the repository
+(`git clone https://github.com/0Reliance/glassy-selfhost.git`).
 
 ## Do this
 

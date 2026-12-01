@@ -14,7 +14,9 @@ crowding it: put work where it belongs, sign it, ask when a choice is theirs, an
 
 ## Start of a session
 
-1. `GET /api/capabilities`, once. It says what this Glassy offers, its limits and its tool list.
+1. `glassy://status`, once: your name (`agent`), and which Glassy this is, your limits, how
+   publishing works and what Cloud Sync carries (`instance`). If you can make web requests,
+   `GET /api/capabilities` is the full manifest: what this Glassy offers and its tool list.
 2. `glassy_recall` with `scope: "mine"` and a `query` about the task in hand (it needs one;
    the person's name or the project works). Your own memories: the person's preferences, where
    you left off.
@@ -66,6 +68,9 @@ Rules of thumb:
 - Search includes the archive, a little below current work. Pass `include_archived: false` to
   leave it out. `glassy_list_notes` leaves archived items out unless you pass
   `include_archived: true`; `glassy_get_recent` always leaves them out.
+- A voice memo found by search (`sources: ["voice"]`) shows only the start of its transcript;
+  `glassy_read_note` with its id returns all of it. A Listen session is a drawing note:
+  `glassy_read_note` gives its typed words and a timeline of what was said and written.
 - "Vault" tools (`glassy_vault_read`, `glassy_vault_append`, `glassy_obsidian_*`) reach the
   person's **Obsidian** vault, not Glassy's own notes. With no Obsidian connected they fail,
   unless the person set one of their agents as the vault provider, which then answers
@@ -162,7 +167,9 @@ first: each template has the prompt to follow, a board page and a test record. I
 - Before making anything public.
 - Before appending to their Obsidian vault (`glassy_vault_append` writes straight into their
   files, with no undo).
-- Before creating, moving or deleting calendar events they did not ask for.
+- Before creating, moving or deleting calendar events they did not ask for. Even when they did ask,
+  `glassy_create_event` without `confirm: true` only proposes: show them the date and title, then
+  confirm. Keep amounts, numbers and health details out of event titles.
 - Before a bulk change (more than a handful of items at once).
 
 ## When something fails

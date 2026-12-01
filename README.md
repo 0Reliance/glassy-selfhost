@@ -1,6 +1,6 @@
 # Glassy Self-Host
 
-[![Version](https://img.shields.io/badge/version-v2.68.2-2dd4bf?style=flat-square)](https://github.com/0Reliance/glassy-selfhost/releases)
+[![Version](https://img.shields.io/badge/version-v2.68.3-2dd4bf?style=flat-square)](https://github.com/0Reliance/glassy-selfhost/releases)
 [![Runs on Docker](https://img.shields.io/badge/runs%20on-Docker-0c0c14?style=flat-square)](docs/install.md)
 [![For AI agents](https://img.shields.io/badge/for%20AI%20agents-AGENTS.md-6a82ff?style=flat-square)](AGENTS.md)
 [![License: MIT](https://img.shields.io/badge/installer-MIT-94a3b8?style=flat-square)](LICENSE)
@@ -88,6 +88,9 @@ edit in Glassy lands in the file. Tick a box in Glassy and it's ticked in Obsidi
 [How to link it](docs/obsidian.md).
 
 <img src="assets/obsidian.webp" alt="A vault note, 'Garden plan', open in Glassy: the vault's Garden folder on the left, the note's checklist on the right with two items ticked" width="100%">
+
+Also here: **Listen**, to record a lecture or a meeting from any page with your notes beside it,
+and a full export of your notes as a Markdown vault or a JSON backup, whenever you want.
 
 ## What you take on
 

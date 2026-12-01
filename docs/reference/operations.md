@@ -37,13 +37,13 @@ Addresses use `http://localhost:3000`, the default.
 | Capability | Cloud (`app.glassy.fyi`) | Self-hosted |
 |---|---|---|
 | Notes, tags, folders, trash | ✅ | ✅ |
-| GlassyKeep (Markdown knowledge base) | Every account (D4) | ✅ unlocked |
-| GlassyCalc (spreadsheet) | Every account (D4) | ✅ unlocked |
+| GlassyKeep (Markdown knowledge base) | Every account | ✅ unlocked |
+| GlassyCalc (spreadsheet) | Every account | ✅ unlocked |
 | Custom themes | Purchased theme pack (add-on) | ✅ unlocked |
-| Voice Studio | Every account (D4) | ✅ unlocked |
+| Voice Studio | Every account | ✅ unlocked |
 | Knowledge base (KB) | Every account — the `#/kb` workspace reads the same MCP lane | ✅ unlocked |
 | MCP server + Second Brain | Every account — named agent keys (2 on Free, 10 on Pro), the review queue and notify, an hourly tool-call allowance, and publishing that asks the owner first; the 13 appliance-only tools (the four people tools, image upload, the eight admin tools) are withheld | ✅ unlocked (all 55 tools, unlimited named keys, publish direct) |
-| Agent harnesses — dispatch | Hosted `agents-api` only when `ENABLE_AGENT_GATEWAY` is enabled; local subprocess transports are refused | ✅ unlocked — all transports; LAN/Tailscale `baseUrl`s allowed on self-host (#37); cloud keeps the strict allowlist |
+| Agent harnesses — dispatch | Hosted `agents-api` only when `ENABLE_AGENT_GATEWAY` is enabled; local subprocess transports are refused | ✅ unlocked — all transports; LAN/Tailscale `baseUrl`s allowed on self-host; cloud keeps the strict allowlist |
 | Agent harnesses — knowledge (MCP) | ✅ named keys per plan; the appliance-only tools withheld | ✅ named keys, all tools |
 | Glassy Capture browser extension | ✅ | ✅ |
 | Capture pipeline | ✅ | ✅ |
@@ -54,7 +54,7 @@ Addresses use `http://localhost:3000`, the default.
 | Live Obsidian vault sync | ❌ (server ≠ localhost) | ✅ |
 | Ollama local AI | ❌ | ✅ |
 | BYOK (your own API keys) | ✅ | ✅ (only AI path) |
-| Cloud metered AI (Gemini/OpenAI/Anthropic system keys) | ✅ | ❌ disabled |
+| Glassy AI you buy (charged to your balance; never used for anyone who has not bought it) | ✅ where Glassy sells AI | ❌ not sold here |
 | AI credit metering / top-ups | ✅ | ❌ no-op (unlimited BYOK) |
 | Stripe / commerce / upgrade funnel | ✅ | ❌ not mounted |
 | Web push notifications | ✅ | Off by default; opt in with your own VAPID keys ([section 13](#13-push-notifications--opt-in-on-self-host)) |
@@ -69,7 +69,7 @@ Addresses use `http://localhost:3000`, the default.
 | Public Window (publish to the web) | ✅ | ✅ — resolves from the appliance's own origin; private mode still guards anonymous access, and the signed-in owner views their own window (session attached client-side) |
 | Social previews (OG tags on `/w/:slug`) | ✅ | ✅ mounted, 401 to anonymous crawlers — private mode is enforced before the User-Agent branch |
 | Follow Glassy people (social graph) | ✅ | ⚠️ works; following cloud people needs outbound internet |
-| Follow external RSS publications | ✅ every account (D4: no follow cap in code — storage-bound) | ✅ unlimited (local) |
+| Follow external RSS publications | ✅ every account (no follow cap; storage-bound) | ✅ unlimited (local) |
 | Content reporting (abuse) | ✅ | ⚠️ mounted but effectively unreachable — there are no anonymous visitors to report content |
 | Named per-agent MCP keys (agent identity) | ✅ one key per agent, up to the plan's number (2 on Free, 10 on Pro) | ✅ — one named key per agent, each pinned to a verified identity (`/api/mcp-keys`); authorship, memory and notifications key off the principal, not a self-declared name. The same key also authenticates the REST API — reads, and writes to notes and documents credited to the agent — so scripts stop needing the owner's password |
 | Agent awareness lane (`glassy_notify`) | ✅ notifications and the 24h/72h question reminders; 3 a minute on Free, 10 on a paid plan, shared by all your agents | ✅ — notifications + owner surface + 24h/72h review escalation; ≤10 notifications/min per key by design |

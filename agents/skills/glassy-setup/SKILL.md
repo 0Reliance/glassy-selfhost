@@ -1,11 +1,11 @@
 ---
 name: glassy-setup
-description: Set up a newly installed Glassy Self-Host - first sign-in, a named agent key for yourself, connecting over MCP, and choosing where AI runs. Use after installing Glassy, or when asked to connect yourself or another assistant to a Glassy.
+description: Use when Glassy has just been installed on someone's machine, or when you are asked to connect yourself or another assistant to a Glassy they run. Covers the first sign-in, a named agent key, connecting over MCP and choosing where AI runs.
 ---
 
 # Set up a new Glassy
 
-Full steps: `agents/CONFIGURE.md` in the glassy-selfhost repository. Short form below.
+Full steps: [CONFIGURE.md](https://github.com/0Reliance/glassy-selfhost/blob/main/agents/CONFIGURE.md). Short form below.
 Addresses assume `http://localhost:3000`.
 
 ## Do this

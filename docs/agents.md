@@ -15,6 +15,13 @@ their work where you can see it, and ask you when a choice is yours.
 The address assistants connect to is `http://localhost:3000/mcp`.
 
 Give your assistant [AGENTS.md](../AGENTS.md) too. It tells an agent how to work in Glassy well.
+If your assistant loads skills (Claude Code, the Claude app, Codex, Hermes and others), add the
+[glassy-agent skill](../agents/skills/README.md) instead: the same rules, kept with the assistant
+in every conversation.
+
+For things to set up together, such as a paper trail, a renewals list or a continuity file, the
+[skills library](https://github.com/0Reliance/glassy-skills) has templates, each with the prompt your
+assistant follows.
 
 ## See what your assistants did
 

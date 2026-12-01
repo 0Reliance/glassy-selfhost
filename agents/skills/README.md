@@ -1,7 +1,7 @@
 # Skills
 
-The agent guides, packaged as skills for agents that load skills (Claude Code, Claude, and
-others that read `SKILL.md` folders).
+The agent guides, packaged as skills for agents that load skills (Claude Code, the Claude app,
+Codex, Hermes and others that read `SKILL.md` folders).
 
 | Skill | Use it when | Full guide |
 |---|---|---|
@@ -10,6 +10,19 @@ others that read `SKILL.md` folders).
 | [glassy-agent](glassy-agent/SKILL.md) | You are reading or writing in someone's Glassy | [USE.md](../USE.md) |
 | [glassy-troubleshoot](glassy-troubleshoot/SKILL.md) | Glassy won't start, can't be reached or signed in to, or something is missing | [TROUBLESHOOT.md](../TROUBLESHOOT.md) |
 
-To install one in Claude Code, copy its folder into `~/.claude/skills/` (or the project's
-`.claude/skills/`). Each skill is short and points at the full guide in this repository for
-detail, so keep the repository checked out or reachable.
+Start with **glassy-agent**: it is the one every agent needs, on our cloud as well as on a Glassy
+the person runs. Each skill stands on its own and links to its full guide on GitHub for detail.
+
+Copy a skill's folder into the place your agent reads skills from. On Windows, `~` means your user
+folder (`C:\Users\<you>`).
+
+| Agent | Where the folder goes |
+|---|---|
+| Claude Code | `~/.claude/skills/`, or `.claude/skills/` inside a project |
+| Codex, Copilot CLI, Gemini CLI | `~/.agents/skills/` |
+| The Claude app | Add the folder as a skill in the app's settings |
+| Hermes | `~/.hermes/skills/<category>/`, for example `~/.hermes/skills/productivity/` |
+| Other agents | The agent's own skills folder (check its documentation) |
+
+More skills for particular jobs, and templates with the prompts agents follow, are in the
+[skills library](https://github.com/0Reliance/glassy-skills/tree/main/agent-skills).

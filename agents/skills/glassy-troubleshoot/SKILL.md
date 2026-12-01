@@ -1,12 +1,12 @@
 ---
 name: glassy-troubleshoot
-description: Find and fix a Glassy Self-Host that isn't working. Use when someone says Glassy won't start, can't sign in, can't be reached, search or an agent connection is failing, or notes seem missing.
+description: Use when someone says the Glassy they run won't start, can't be signed in to or reached, search or an agent connection is failing, or notes seem missing. Finds the cause with doctor.sh and fixes what is safe.
 ---
 
 # Fix a Glassy that isn't working
 
-Full tables, with every message and its fix: `agents/TROUBLESHOOT.md` in the glassy-selfhost
-repository (https://github.com/0Reliance/glassy-selfhost). This is the short form.
+Full tables, with every message and its fix: [TROUBLESHOOT.md](https://github.com/0Reliance/glassy-selfhost/blob/main/agents/TROUBLESHOOT.md). This is
+the short form.
 
 **Done when:** `./doctor.sh` shows no "problem" line and you have told the person about any
 "attention" line that needs them.
@@ -17,7 +17,7 @@ repository (https://github.com/0Reliance/glassy-selfhost). This is the short for
    `level` (`ok`, `attention`, `problem`), a `message` and a `fix`. Start with the first `problem`.
 2. **Read more if needed, still changing nothing:** `docker compose ps`,
    `docker compose logs --tail 60 glassy`, `curl -s http://localhost:3000/api/health`.
-3. **Match what they described** to the table in `agents/TROUBLESHOOT.md`: starting and reaching
+3. **Match what they described** to the table in TROUBLESHOOT.md: starting and reaching
    Glassy, signing in, agents, search and AI, data.
 4. **Fix what is safe** (below), then run `./doctor.sh` again to confirm.
 5. **Tell the person, in four lines:** what was wrong; what you did; what you checked afterwards;
