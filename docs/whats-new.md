@@ -6,6 +6,8 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.68.5 | 2026-12-02 | 2.68.4, with a flagged build tool updated |
+| v2.68.4 | 2026-12-02 | A link of its own for every public article, recording and saved link, and repairs for phones and Obsidian |
 | v2.68.3 | 2026-12-01 | The Pair is always yours to keep, and agents get Glassy's house rules wherever they run |
 | v2.68.2 | 2026-12-01 | Open the Clear members’ site signed in, and clearer Listen and search |
 | v2.68.1 | 2026-11-30 | A clearer sign-up page, plainer Import and export buttons, and no "beta" on Self-Host |
@@ -34,7 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.65.15 | 2026-11-10 | Your calendar can travel with you |
 | v2.65.14 | 2026-11-09 | Claude in Anthropic's cloud gets Glassy's tools on every self-host |
 | v2.65.13 | 2026-11-09 | Set up Claude in Anthropic's cloud with just your key |
-| v2.65.12 | 2026-11-09 | Claude in Anthropic's cloud can use your notes |
-| v2.65.11 | 2026-11-09 | Connect an app in four steps |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.

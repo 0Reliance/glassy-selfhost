@@ -631,13 +631,16 @@ not a copy.
 
 ### The parameterized deep links an agent needs
 
-The screen-level route map (`#/notes`, `#/today`, …) cannot express the three
-parameterized link shapes an agent hands an owner most often. They are published
+The screen-level route map (`#/notes`, `#/today`, …) cannot express the
+parameterized link shapes an agent hands an owner most often. Every public item has
+one: a note at `#/w/<slug>/<id>`, a document at `#/w/<slug>/doc/<id>`, a recording at
+`#/w/<slug>/voice/<id>` and a bookmark at `#/w/<slug>/link/<id>`. They are published
 under `capabilities.navigation.deepLinks` (read from the same map the app uses):
 
 ```bash
 curl -s http://localhost:3000/api/capabilities | jq '.capabilities.navigation.deepLinks'
-# { "#/notes/:id": "…", "#/present/:kind/:id": "…", "#/w/:slug/:id": "…" }
+# { "#/notes/:id": "…", "#/present/:kind/:id": "…", "#/w/:slug/:id": "…",
+#   "#/w/:slug/doc/:id": "…", "#/w/:slug/voice/:id": "…", "#/w/:slug/link/:id": "…" }
 ```
 
 Read them from the manifest rather than hardcoding — that is how you avoid re-asking
