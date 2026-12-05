@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.68.6 | 2026-12-04 | Listen and drawing that work on tablets and phones |
 | v2.68.5 | 2026-12-02 | 2.68.4, with a flagged build tool updated |
 | v2.68.4 | 2026-12-02 | A link of its own for every public article, recording and saved link, and repairs for phones and Obsidian |
 | v2.68.3 | 2026-12-01 | The Pair is always yours to keep, and agents get Glassy's house rules wherever they run |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.65.16 | 2026-11-10 | The guide says what's true today |
 | v2.65.15 | 2026-11-10 | Your calendar can travel with you |
 | v2.65.14 | 2026-11-09 | Claude in Anthropic's cloud gets Glassy's tools on every self-host |
-| v2.65.13 | 2026-11-09 | Set up Claude in Anthropic's cloud with just your key |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.
