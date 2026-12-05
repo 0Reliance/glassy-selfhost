@@ -35,7 +35,7 @@ several different things here. Resolve both before you pick a tool.
 |---|---|---|
 | **Your Glassy Vault** (native context) | Glassy's *own* store — notes, documents, durable memory, and the searchable corpus. This is Glassy being your knowledge base, with no Obsidian anywhere. **If you use Glassy instead of Obsidian, this is your vault.** | `glassy_search`, `glassy_remember`, `glassy_recall`, `glassy_note_create`, `glassy_note_update`, `glassy_create_document` |
 | **The Obsidian Vault** (external bridge) | A *separate* Obsidian vault on the operator's machine, reached through the Local REST API plugin or the Glassy Capture extension's bridge. | `glassy_vault_read`, `glassy_vault_append`, `glassy_obsidian_query`, `glassy_obsidian_proxy` |
-| **The vault-provider lane** (no Obsidian) | On a self-host with no Obsidian, `glassy_vault_read`/`glassy_vault_append` dispatch to the agent the operator marked the vault provider — that agent holds the filesystem. | `glassy_vault_read`, `glassy_vault_append` (routed to the provider) |
+| **The vault-provider lane** (when Obsidian can't answer) | On a self-host, `glassy_vault_read`/`glassy_vault_append` go to Obsidian when it is set up; when Obsidian isn't set up or doesn't answer, they dispatch to the agent the operator marked the vault provider — that agent holds the filesystem. | `glassy_vault_read`, `glassy_vault_append` (routed to the provider) |
 
 The trap, named plainly: **`glassy_vault_read` does not read your Glassy Vault.** The
 `glassy_vault_*` tools reach the *Obsidian* store (or the vault-provider agent), never
@@ -419,8 +419,9 @@ the short code back to the owner rather than the full UUID.
 **No-Obsidian operators (an agent as the vault provider).** On a self-host, the
 operator may declare one dispatch connection the *vault provider*
 (`config_json.vaultProvider: true`). Then `glassy_vault_read` / `glassy_vault_append`
-dispatch to that agent — which holds the filesystem — instead of failing on the missing
-Obsidian stack. The contract is deterministic: a `[glassy-vault-provider]` instruction
+dispatch to that agent — which holds the filesystem — whenever Obsidian isn't set up, or is set
+up but doesn't answer. Obsidian stays first whenever it answers (an HTTP answer such as a 404 is
+Obsidian's answer); when both fail, the error names both. The contract is deterministic: a `[glassy-vault-provider]` instruction
 naming the path and verb, answered with the file contents (read) or `OK`/an error (write),
 `NOT_FOUND` when absent. `glassy_obsidian_proxy` still requires the FULL Obsidian stack and
 does not use the provider. If you are told to reach a vault on such a setup, use

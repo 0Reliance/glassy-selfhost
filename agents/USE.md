@@ -72,9 +72,9 @@ Rules of thumb:
   `glassy_read_note` with its id returns all of it. A Listen session is a drawing note:
   `glassy_read_note` gives its typed words and a timeline of what was said and written.
 - "Vault" tools (`glassy_vault_read`, `glassy_vault_append`, `glassy_obsidian_*`) reach the
-  person's **Obsidian** vault, not Glassy's own notes. With no Obsidian connected they fail,
-  unless the person set one of their agents as the vault provider, which then answers
-  `glassy_vault_read` and `glassy_vault_append`. For Glassy's own content use search, the note
+  person's **Obsidian** vault, not Glassy's own notes. When Obsidian isn't connected or doesn't
+  answer, an agent the person set as the vault provider answers `glassy_vault_read` and
+  `glassy_vault_append`; with neither, they fail and say how to set one up. For Glassy's own content use search, the note
   tools and the document tools.
 
 Not sure which tool fits? The table in [REFERENCE.md](REFERENCE.md#choosing-a-tool) maps what you
