@@ -70,7 +70,7 @@ and asks you when a choice is yours. You can always tell who wrote what.
 
 <img src="assets/agents-decision.webp" alt="A question from Juniper, 'Shall I book the Graça house for Lisbon?', with three choices as buttons, each saying what it leads to" width="100%">
 
-<a href="https://learn.glassy.fyi/lessons/agents/agent-drives-a-board"><img src="assets/watch-agent-drives-a-board.webp" alt="Watch a 49-second film on Glassy Learn: an assistant keeps a board of open decisions up to date while you watch, and every change says who made it" width="100%"></a>
+<a href="https://learn.glassy.fyi/lessons/agents/agent-drives-a-board"><img src="assets/agent-drives-a-board.webp" alt="A ten-second loop: an assistant called Claude updates a board of open decisions while you watch, moving two cards to Done, each marked with who did it. Opens the 49-second film on Glassy Learn" width="100%"></a>
 
 <a href="https://learn.glassy.fyi/lessons/agents/who-wrote-that"><img src="assets/watch-who-wrote-that.webp" alt="Watch a 25-second film on Glassy Learn: who wrote that? Every note and document shows who wrote it, you or an assistant" width="100%"></a>
 
