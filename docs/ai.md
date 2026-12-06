@@ -77,10 +77,21 @@ while it catches up.
 
 ## Voice notes
 
-If you saved a key that can transcribe, it does the transcribing. Otherwise the recorder
-offers to download Whisper once (about 150 MB) and transcribe on your device. If neither is
-there, Glassy keeps the recording and you can transcribe it later. The recorder says which way
-it will use before you record.
+Your Glassy keeps every recording, and the recorder says before you start where its words will
+come from ("Transcribes with: …"). In order:
+
+1. **A key a person saved** (OpenAI or Gemini, Settings → Workspace → API keys).
+2. **Your own transcription server**, if you set one (`TRANSCRIPTION_SERVER_URL` in `.env`;
+   the glassy-skills repo has a Speaches sidecar recipe).
+3. **Your Ollama**, when it has a model that hears audio. On the machine running Ollama:
+   `ollama pull gemma4:e2b` (or `gemma4:e4b`). Glassy finds it by itself; set
+   `OLLAMA_TRANSCRIPTION_MODEL` to pin one. This needs a recent Ollama.
+4. **Whisper in the browser**, on a computer only (about 150 MB, downloaded once).
+
+Phones and tablets use 1–3: they upload the recording and the server makes the words. A long
+recording is saved first, then transcribed in parts of about five minutes, so it fits every
+provider's limit; its card says "Words on the way…" until they arrive. With nothing set up, the
+recording is kept with its audio, and **Transcribe** in the Voice studio makes its words later.
 
 <img src="../assets/ai-choice.webp" alt="The AI assistant settings: an Answer with menu set to your own server first, and a panel saying every note is ready for search by meaning" width="100%">
 
