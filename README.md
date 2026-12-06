@@ -15,7 +15,7 @@ disk.
 
 This repository installs it. One container, about ten minutes.
 
-Want to see it first? [Watch the overview](https://www.youtube.com/watch?v=Hk4TUCNeCH0) (6 minutes 34 seconds).
+Want to see it first? [Watch the ten-minute introduction](https://www.youtube.com/watch?v=2ZkxaVQ7yVs) on YouTube.
 
 [Install](#install) · [What you get](#what-you-get-here) · [What you take on](#what-you-take-on) · [When you want more](#when-you-want-more) · [For AI agents](#for-ai-agents) · [Guides](#guides)
 
@@ -70,6 +70,8 @@ and asks you when a choice is yours. You can always tell who wrote what.
 
 <img src="assets/agents-decision.webp" alt="A question from Juniper, 'Shall I book the Graça house for Lisbon?', with three choices as buttons, each saying what it leads to" width="100%">
 
+<a href="https://learn.glassy.fyi/lessons/agents/agent-drives-a-board"><img src="assets/watch-agent-drives-a-board.webp" alt="Watch a 49-second film on Glassy Learn: an assistant keeps a board of open decisions up to date while you watch, and every change says who made it" width="100%"></a>
+
 <a href="https://learn.glassy.fyi/lessons/agents/who-wrote-that"><img src="assets/watch-who-wrote-that.webp" alt="Watch a 25-second film on Glassy Learn: who wrote that? Every note and document shows who wrote it, you or an assistant" width="100%"></a>
 
 ### AI runs where you choose
@@ -81,6 +83,16 @@ With a model of your own, search finds things by what you meant as well as the w
 
 <img src="assets/search.webp" alt="A search for 'somewhere quiet to stay with no stairs' finds the note comparing three places to stay in Lisbon first, matched by meaning and by words" width="100%">
 
+### Voice notes get their words
+
+Record on a computer, a phone or a tablet, or import a long recording. Glassy keeps the audio, and
+the recorder tells you before you start where the words will come from: a key you saved, a
+transcription server you run, or your own Ollama with a model that hears audio. On a computer,
+Whisper can also run in the browser. A long recording is turned into words in parts of about five
+minutes. [Voice notes](docs/ai.md#voice-notes).
+
+<img src="assets/voice-studio.webp" alt="The Voice studio: two recordings, each with its words and tags under the title, and play, edit and convert buttons" width="100%">
+
 ### Your Obsidian vault, live
 
 Keep writing in Obsidian. Glassy searches your vault beside everything else you save, and an
@@ -89,8 +101,9 @@ edit in Glassy lands in the file. Tick a box in Glassy and it's ticked in Obsidi
 
 <img src="assets/obsidian.webp" alt="A vault note, 'Garden plan', open in Glassy: the vault's Garden folder on the left, the note's checklist on the right with two items ticked" width="100%">
 
-Also here: **Listen**, to record a lecture or a meeting from any page with your notes beside it,
-and a full export of your notes as a Markdown vault or a JSON backup, whenever you want.
+Also here: **Listen**, to record a lecture or a meeting from any page with your notes beside it;
+a **public window**, a page of the notes you choose to publish; and a full export of your notes as
+a Markdown vault or a JSON backup, whenever you want.
 
 ## What you take on
 
@@ -154,6 +167,8 @@ Connecting an assistant yourself takes a minute: [Agents in your Glassy](docs/ag
 | Sort out my account or a forgotten password | [docs/accounts.md](docs/accounts.md) |
 | Fix a problem | `./doctor.sh`, then [docs/troubleshooting.md](docs/troubleshooting.md) |
 | Know what is private | [docs/security.md](docs/security.md) |
+
+<a href="https://www.youtube.com/watch?v=2ZkxaVQ7yVs"><img src="assets/watch-introduction.webp" alt="Watch the ten-minute introduction to Glassy on YouTube: what it is, who it is for, and how you and your agents share it" width="100%"></a>
 
 Learn Glassy itself, step by step, at [learn.glassy.fyi](https://learn.glassy.fyi). The full
 product documentation is at [docs.glassy.fyi](https://docs.glassy.fyi). Every film is on
