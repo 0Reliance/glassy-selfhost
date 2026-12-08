@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.70.0 | 2026-12-08 | Agents you can see and trust: who wrote what, and agents that act only as the person who asked |
 | v2.69.0 | 2026-12-06 | Voice notes get their words on phones, tablets and long recordings |
 | v2.68.7 | 2026-12-05 | Share into Glassy from your phone, and a tidier tablet and phone |
 | v2.68.6 | 2026-12-04 | Listen and drawing that work on tablets and phones |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.65.19 | 2026-11-10 | Version pins agree again |
 | v2.65.18 | 2026-11-10 | The app points at Glassy Capture v2.21.0 |
 | v2.65.17 | 2026-11-10 | Sync tells you when something is too big |
-| v2.65.16 | 2026-11-10 | The guide says what's true today |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.
