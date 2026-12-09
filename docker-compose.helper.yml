@@ -1,0 +1,31 @@
+# Optional overlay: Glassy Helper, an agent the people on your Glassy can ask, running on your
+# own model. Each person who asks it gets only what they could do themselves. Off unless you add
+# this file. Set up: docs/agents.md, "Glassy Helper".
+#
+#   docker compose -f docker-compose.yml -f docker-compose.ollama.yml -f docker-compose.helper.yml up -d
+#
+# In .env first:
+#   HELPER_GLASSY_KEY   an agent key made for it in Glassy (Settings > Connections & data), named Helper
+#   HELPER_TOKEN        a long random string, also pasted into its connection on the Agents page
+#   HELPER_MODEL        a model it was tested with: qwen3.5:9b, or gpt-oss:20b with 16 GB or more
+# Glassy Helper is licensed under the Business Source License 1.1, the same terms as Glassy.
+name: glassy-selfhost
+services:
+  helper:
+    image: ghcr.io/0reliance/glassy-helper:${HELPER_TAG:-0.1.0}
+    container_name: glassy-helper
+    restart: unless-stopped
+    environment:
+      - GLASSY_MCP_URL=http://glassy:8080/mcp
+      - GLASSY_AGENT_KEY=${HELPER_GLASSY_KEY:?make an agent key for Glassy Helper and set HELPER_GLASSY_KEY in .env}
+      - HOUSE_AGENT_TOKEN=${HELPER_TOKEN:?set HELPER_TOKEN in .env to a long random string}
+      - OLLAMA_BASE_URL=${HELPER_OLLAMA_URL:-http://ollama:11434}
+      - HOUSE_AGENT_MODEL=${HELPER_MODEL:-qwen3.5:9b}
+      - HOUSE_AGENT_NAME=${HELPER_NAME:-Helper}
+    volumes: ['helper-data:/data']
+    # Not published on the host: only Glassy talks to it, over the compose network.
+    depends_on:
+      - glassy
+
+volumes:
+  helper-data: {}

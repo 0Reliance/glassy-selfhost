@@ -78,6 +78,31 @@ what each assistant may do with them, in **People → Agents**:
   deleting an account for good. The assistant can only ask; the request waits for an admin in
   People. It never signs in as anyone, sets a PIN or gives another assistant reach.
 
+## Glassy Helper: an agent everyone can ask
+
+On a Glassy with several people, you can run **Glassy Helper**, an agent that runs on your own
+model, here on this machine. Each person asks it from **People → Ask an agent**. It works with
+that person's rights only: it sees what they can see, what it makes shows "for" them, and when
+something needs a yes (making anything public, deleting, changing who's an admin) it asks them
+under Decisions instead. It's optional and off until you add it. Any agent you connect can take
+people's requests the same way.
+
+It needs a model of about 9B or larger. It was tested with `qwen3.5:9b`, and with `gpt-oss:20b` on
+a machine with 16 GB of memory or more. The first request can take a minute while the model starts.
+
+1. In Glassy, make an agent key named **Helper** (**Settings → Connections & data**).
+2. In `.env`, set `HELPER_GLASSY_KEY` to that key, `HELPER_TOKEN` to a long random string, and
+   `HELPER_MODEL` if you want a model other than `qwen3.5:9b`. Pull the model in Ollama first.
+3. Start it with the other files:
+   `docker compose -f docker-compose.yml -f docker-compose.ollama.yml -f docker-compose.helper.yml up -d`
+4. On the **Agents** page, add a connection named **Helper** at `http://helper:8650` with the same
+   token.
+5. In **People → Agents**, give Helper reach and turn on **Let members ask it**.
+
+To stop it, leave `docker-compose.helper.yml` out next time you start Glassy. Its conversations
+stay in your Glassy. Glassy Helper is under the Business Source License 1.1, the same terms as
+Glassy.
+
 ## Letting Glassy hand work to an agent
 
 The other direction is called dispatch: Glassy starts a task on an agent you run, from a
