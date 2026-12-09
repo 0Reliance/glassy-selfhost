@@ -81,8 +81,9 @@ Your Glassy keeps every recording, and the recorder says before you start where 
 come from ("Transcribes with: …"). In order:
 
 1. **A key a person saved** (OpenAI or Gemini, Settings → Workspace → API keys).
-2. **Your own transcription server**, if you set one (`TRANSCRIPTION_SERVER_URL` in `.env`;
-   the glassy-skills repo has a Speaches sidecar recipe).
+2. **Your own transcription server.** The simplest is the one that comes with Glassy: add
+   `-f docker-compose.whisper.yml` when you start it (below). Or point `TRANSCRIPTION_SERVER_URL`
+   in `.env` at a Whisper server you already run.
 3. **Your Ollama**, when it has a model that hears audio. On the machine running Ollama:
    `ollama pull gemma4:e2b` (or `gemma4:e4b`). Glassy finds it by itself; set
    `OLLAMA_TRANSCRIPTION_MODEL` to pin one. This needs a recent Ollama.
@@ -92,6 +93,18 @@ Phones and tablets use 1–3: they upload the recording and the server makes the
 recording is saved first, then transcribed in parts of about five minutes, so it fits every
 provider's limit; its card says "Words on the way…" until they arrive. With nothing set up, the
 recording is kept with its audio, and **Transcribe** in the Voice studio makes its words later.
+
+**Whisper on this machine, with no key.** Start Glassy with the Whisper file added:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.whisper.yml up -d
+```
+
+The first start downloads the Whisper model once (about 500 MB). The recorder then says
+"Transcribes with: your transcription server", and the audio never leaves this machine. For
+another model, set `WHISPER_MODEL` in `.env` (default `Systran/faster-whisper-small`; a larger
+one is more accurate and slower). To stop using it, leave the file out the next time you start
+Glassy.
 
 <img src="../assets/ai-choice.webp" alt="The AI assistant settings: an Answer with menu set to your own server first, and a panel saying every note is ready for search by meaning" width="100%">
 

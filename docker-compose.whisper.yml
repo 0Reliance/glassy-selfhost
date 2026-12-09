@@ -1,0 +1,45 @@
+# Optional overlay: a Whisper server beside Glassy, so voice notes get their words on this
+# machine with no key and no cloud (Speaches, CPU build). Off unless you add this file.
+# Most installs don't need it: a key a person saved, or your Ollama with a model that hears
+# audio, already makes the words. See docs/ai.md, "Voice notes".
+#
+#   docker compose -f docker-compose.yml -f docker-compose.whisper.yml up -d
+#
+# The first start downloads the Whisper model once (about 500 MB for the default). The recorder
+# then says "Transcribes with: your transcription server". Optional in .env:
+#   WHISPER_MODEL   a faster-whisper model; default Systran/faster-whisper-small
+name: glassy-selfhost
+services:
+  glassy:
+    environment:
+      - TRANSCRIPTION_SERVER_URL=http://whisper:8000/v1
+      - TRANSCRIPTION_SERVER_MODEL=${WHISPER_MODEL:-Systran/faster-whisper-small}
+    depends_on:
+      - whisper
+
+  whisper:
+    image: ghcr.io/speaches-ai/speaches:0.8.3-cpu
+    container_name: glassy-whisper
+    restart: unless-stopped
+    # Not published on the host: it has no sign-in of its own, so only Glassy reaches it,
+    # over the compose network.
+    volumes: ['whisper-models:/home/ubuntu/.cache/huggingface/hub']
+    healthcheck:
+      test: ['CMD', 'curl', '-sf', 'http://localhost:8000/health']
+      interval: 15s
+      timeout: 5s
+      retries: 20
+
+  # Downloads the model once, then exits. Speaches 0.8.3 only transcribes with a model that
+  # was downloaded first; asking again for one already there is quick.
+  whisper-model:
+    image: ghcr.io/speaches-ai/speaches:0.8.3-cpu
+    container_name: glassy-whisper-model
+    restart: 'no'
+    entrypoint: ['curl', '-sf', '--retry', '5', '--retry-all-errors', '-X', 'POST', 'http://whisper:8000/v1/models/${WHISPER_MODEL:-Systran/faster-whisper-small}']
+    depends_on:
+      whisper:
+        condition: service_healthy
+
+volumes:
+  whisper-models: {}
