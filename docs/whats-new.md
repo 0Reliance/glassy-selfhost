@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.72.0 | 2026-12-10 | A team's shared work in one place, private stays private |
 | v2.71.1 | 2026-12-09 | Deleting an account removes everything in it |
 | v2.71.0 | 2026-12-08 | Members can ask the group's agent, and checklists keep their items |
 | v2.70.0 | 2026-12-08 | Agents you can see and trust: who wrote what, and agents that act only as the person who asked |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.65.22 | 2026-11-12 | Cloud Sync carries the trash, archives and images, and the newest change wins |
 | v2.65.21 | 2026-11-11 | Workspaces stay separate across Cloud Sync, and public stays where you set it |
 | v2.65.20 | 2026-11-11 | The Agents page stops dead-ending, and the Obsidian export works again |
-| v2.65.19 | 2026-11-10 | Version pins agree again |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.
