@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.73.1 | 2026-12-12 | Claude and ChatGPT can sign in on Glassy's cloud |
 | v2.73.0 | 2026-12-11 | Connect Claude and ChatGPT by signing in |
 | v2.72.0 | 2026-12-10 | A team's shared work in one place, private stays private |
 | v2.71.1 | 2026-12-09 | Deleting an account removes everything in it |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.65.24 | 2026-11-13 | "Read waiting notes" says what happened, and the app hands out Glassy Capture 2.21.2 |
 | v2.65.23 | 2026-11-12 | Deleting for good is the last word in Cloud Sync, and repairs to self-host sign-in, agent keys and AI messages |
 | v2.65.22 | 2026-11-12 | Cloud Sync carries the trash, archives and images, and the newest change wins |
-| v2.65.21 | 2026-11-11 | Workspaces stay separate across Cloud Sync, and public stays where you set it |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.
