@@ -5,7 +5,7 @@ their work where you can see it, and ask you when a choice is yours.
 
 ## Connect an assistant
 
-1. Open **Settings → Connections & data → Agent access (MCP)**.
+1. Open **Settings → Connections & data → Connect your AI → Advanced: agent keys and setup files**.
 2. Under **Agent keys**, choose which app is connecting and give the key the assistant's name.
 3. Tick **Read-only** if it should search and recall but never write.
 4. Choose **Create key**, then copy the setup the panel shows for that app into the assistant.
@@ -47,7 +47,7 @@ Use named keys.
 |---|---|---|
 | Your workspace | What an assistant wrote for you | With your own notes and documents. Documents land in the "Agent work" folder. |
 | The archive | Finished work worth keeping | Found by search. Out of your everyday lists. |
-| The assistant's own space | Its working notes and memory | On the Agents page and in Settings → Agent access (MCP), listed per assistant. Kept out of your lists and search, never hidden from you. |
+| The assistant's own space | Its working notes and memory | On the Agents page and in Settings → Connect your AI, listed per assistant. Kept out of your lists and search, never hidden from you. |
 
 You can move anything from one place to another.
 

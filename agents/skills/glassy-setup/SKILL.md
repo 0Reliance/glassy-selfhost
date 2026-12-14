@@ -19,7 +19,7 @@ Addresses assume `http://localhost:3000`.
    `glassy-first-password.txt` readable only by them, and tell them to change it and delete
    the file.
 2. **Your own key.** A named agent key, one per agent. The person makes it in Settings →
-   Connections & data → Agent access (MCP). If you did the first sign-in:
+   Connections & data → Connect your AI → Advanced: agent keys and setup files. If you did the first sign-in:
    `POST /api/mcp-keys` with `{"agentName":"<your name>"}` and the sign-in token. Keep the key
    in your client's configuration only.
 3. **Connect.** MCP endpoint `http://localhost:3000/mcp`, header

@@ -16,7 +16,7 @@ exact shape, [REFERENCE.md](https://github.com/0Reliance/glassy-selfhost/blob/ma
 
 Read `glassy://status`. Its `agent` block must show your own name with `"verified": true`. If it
 does not, you hold the shared key: ask the person for a key named for you (Settings → Connections
-& data → Agent access (MCP)). Never write through the person's sign-in: it files your work as theirs.
+& data → Connect your AI → Advanced: agent keys and setup files). Never write through the person's sign-in: it files your work as theirs.
 
 ## Each session
 

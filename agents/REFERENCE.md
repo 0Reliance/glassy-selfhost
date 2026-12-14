@@ -104,8 +104,8 @@ URL:     http://localhost:3000/mcp
 Auth:    Authorization: Bearer <mcp-key>
 ```
 
-Both kinds of key live in **one** panel: **Settings → Connections & data → Agent
-access (MCP)**. ("Connections & data" is the group; "Agent access (MCP)" is the panel.) Agent
+Both kinds of key live in **one** panel: **Settings → Connections & data → Connect your AI → Advanced: agent keys and setup files**.
+("Connections & data" is the group; "Connect your AI" is the page, renamed from "Agent access (MCP)" in 2.73.0.) Agent
 keys are at the top, the shared key below them. Either can be revoked from
 there, and both are scoped to this Glassy only.
 
@@ -471,7 +471,7 @@ project state live there. **The lifecycle facts that keep the store usable**
     state. Kept out of the person's notes, documents, search and AI assistant so it
     never crowds their work. Agents still see it (`glassy_search`, `glassy_recall`,
     your key's lists), and it is **never secret**: the person sees each agent's own
-    space on the Agents page and in Settings → Agent access (MCP), and can move anything into
+    space on the Agents page and in Settings → Connect your AI, and can move anything into
     their workspace.
 - **Archive your working papers when their job is done** — plans, receipts,
   checklists, staging and release reports. Search and the AI assistant still find

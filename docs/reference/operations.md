@@ -721,8 +721,8 @@ the full 55-tool table, the Obsidian-bridge explainer, ops facts, and first
 actions. The self-host compose enables the MCP stack by default.
 
 **Give each agent its own named key.** Both key kinds live in one panel:
-**Settings → Connections & data → Agent access (MCP)** ("Connections & data" is the
-group, "Agent access (MCP)" is the panel). The instance key sits at the top; the *Named
+**Settings → Connections & data → Connect your AI → Advanced: agent keys and setup files** ("Connections & data" is the
+group, "Connect your AI" is the page; keys are under its Advanced section). The instance key sits at the top; the *Named
 agent keys* section below it mints one key per agent, each pinned to a verified
 identity, and is the only place a named key can be revoked.
 
@@ -867,7 +867,7 @@ where you can read it. On the appliance it is **enabled by default**
 There are two directions, and they are not interchangeable:
 
 - **Knowledge (MCP)** — the agent calls *into* Glassy. Configure it in
-  **Settings → Connections & data → Agent access (MCP)**. This is the 55-tool
+  **Settings → Connections & data → Connect your AI → Advanced: agent keys and setup files**. This is the 55-tool
   Second Brain lane, with a named key per agent on the appliance.
 - **Dispatch** — Glassy calls *into* the agent. Configure it in **Settings →
   Connections & data → Agent dispatch**: choose a harness, then a transport,

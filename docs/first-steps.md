@@ -39,7 +39,7 @@ Lesson: [Save anything from the web](https://learn.glassy.fyi/lessons/capture/sa
 This is what Glassy is for. Give an AI assistant (Claude, Codex, Cursor or any app that speaks
 MCP) its own key, and it can read what you've saved and write beside you under its own name.
 
-Settings → **Agent access (MCP)**: pick the app, give the assistant a name, choose **Create
+Settings → **Connect your AI** → **Advanced: agent keys and setup files**: pick the app, give the assistant a name, choose **Create
 key**, and paste what Glassy shows you into that app. [Agents in your Glassy](agents.md) has the
 details for each app.
 

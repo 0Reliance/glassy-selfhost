@@ -33,7 +33,7 @@ Every note and document lives in one of three places. You choose with `place`: `
 |---|---|---|
 | `shared` (the default) | Work for the person: answers, reports, drafts, things they asked for | The person, in their everyday views, and all agents |
 | `archive` | Finished or set-aside work worth keeping | Still found by search, a little below current work. Out of the everyday lists. |
-| `own` | Your working material: memories, scratch, run state | You and other agents. Kept out of the person's lists and search. Never secret: they see your space on the Agents page and in Settings → Agent access (MCP), and can move anything out. |
+| `own` | Your working material: memories, scratch, run state | You and other agents. Kept out of the person's lists and search. Never secret: they see your space on the Agents page and in Settings → Connect your AI, and can move anything out. |
 
 Rules of thumb:
 

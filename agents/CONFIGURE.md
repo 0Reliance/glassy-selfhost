@@ -65,7 +65,7 @@ in a reply or a note. `glassy-first-password.txt` is ignored by git.
 Glassy tells people and agents apart by who wrote each thing. For that you need a **named
 agent key**: one key, for you, carrying your name.
 
-**Recommended: the person makes it.** Settings → Connections & data → Agent access (MCP) →
+**Recommended: the person makes it.** Settings → Connections & data → Connect your AI → Advanced: agent keys and setup files →
 Agent keys (`http://localhost:3000/#/settings?g=data&s=mcp`). They choose your app,
 give the key your name, tick "Read-only" if you should never write, choose "Create key", and
 hand you the key.
@@ -125,7 +125,7 @@ The endpoint is `http://localhost:3000/mcp` with the header `Authorization: Bear
 
   Replies arrive as `event: message` followed by a `data: {…}` line holding the JSON.
 
-Settings → Connections & data → Agent access (MCP) shows the same setup for each app with the
+Settings → Connections & data → Connect your AI → Advanced: agent keys and setup files shows the same setup for each app with the
 address filled in. The person can see everything you do on the Agents page.
 
 ## 4. Prove it
@@ -200,7 +200,7 @@ Each of these changes what leaves the machine or who can reach it. Do them only 
 
 > You're set up. I'm connected to your Glassy as "<your name>", with a key that can
 > [read and write / only read]. You can see or revoke it in Settings → Connections & data →
-> Agent access (MCP).
+> Connect your AI.
 >
 > AI: [what they chose, and what it costs], or "not set up yet; search works by words until it is."
 >
