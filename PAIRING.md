@@ -94,8 +94,9 @@ On your **home appliance**, either:
 - **`.env`**: set `GLASSY_SYNC_PEER_URL=https://<your-domain>` and restart the
   container.
 
-The membership-verification var (`GLASSY_VERIFY_CLOUD_URL`) is untouched — one
-variable names the peer, the other names the oracle.
+The license check is untouched: it goes to licence.glassy.fyi (or the optional
+`GLASSY_VERIFY_CLOUD_URL`) whatever the peer is — one setting names the peer, the
+other is only about the license.
 
 > **Two credentials, two lifetimes.** The peer URL is per-cycle (Settings works,
 > no restart). The pair token is per-cycle now TOO (Settings, stored encrypted,

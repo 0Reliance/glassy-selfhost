@@ -13,7 +13,8 @@
 #   --email <address>      your Glassy account email
 #   --token <token>        your self-host pairing token (prefer --token-file)
 #   --token-file <path>    a file holding the pairing token
-#   --cloud <app|clear|URL> where your account lives (default: app)
+#   --cloud <app|clear|URL> optional: only for a Glassy you run yourself. Glassy finds
+#                           your account on glassy.fyi or Clear by itself
 #   --port <number>        the port Glassy answers on (default: 3000)
 #   --with-ollama          also start the bundled Ollama for AI on this machine
 #   --yes                  don't ask questions; stop if something is missing
@@ -195,13 +196,17 @@ if [ -n "$TOKEN_FILE" ]; then
 fi
 [ -n "$TOKEN" ] || TOKEN="$(env_get GLASSY_SELFHOST_TOKEN)"
 
+# Since 2.74.0 the appliance asks licence.glassy.fyi, which finds the account on glassy.fyi or
+# Clear by itself, so nobody has to say where it lives. --cloud stays for an owner who wants
+# the old address asked when the licence service can't be reached (or runs their own Glassy).
 case "$CLOUD" in
-  ""|app)  CLOUD_URL="$(env_get GLASSY_VERIFY_CLOUD_URL)"; [ -n "$CLOUD_URL" ] || CLOUD_URL="https://app.glassy.fyi"
-           [ "$CLOUD" = app ] && CLOUD_URL="https://app.glassy.fyi" ;;
+  "")      CLOUD_URL="$(env_get GLASSY_VERIFY_CLOUD_URL)" ;;
+  app)     CLOUD_URL="https://app.glassy.fyi" ;;
   clear)   CLOUD_URL="https://clear.glassy.fyi" ;;
   http*)   CLOUD_URL="${CLOUD%/}" ;;
   *)       stop "--cloud takes app, clear, or a full https:// address." "" 12 ;;
 esac
+TOKEN_PAGE="${CLOUD_URL:-https://app.glassy.fyi}"
 
 if [ -z "$EMAIL" ]; then
   if interactive; then
@@ -214,18 +219,23 @@ fi
 if [ -z "$TOKEN" ]; then
   if interactive; then
     printf '\n  Your pairing token ties this Glassy to your account.\n'
-    printf '  Make one at %s/#/settings?g=account&s=selfhost  (Settings → Account → Self-hosting → Generate token)\n' "$CLOUD_URL"
+    printf '  Make one at %s/#/settings?g=account&s=selfhost  (Settings → Account → Self-hosting → Generate token)\n' "$TOKEN_PAGE"
+    printf '  A Clear member makes it at https://clear.glassy.fyi the same way.\n'
     printf '  Paste it here (it will not be shown): '
     read -rs TOKEN; printf '\n'
   fi
   [ -n "$TOKEN" ] || stop "Glassy needs your pairing token." \
-    "Make one at $CLOUD_URL/#/settings?g=account&s=selfhost, save it to a file, and run again with --token-file <path>" 12
+    "Make one at $TOKEN_PAGE/#/settings?g=account&s=selfhost (Clear members: clear.glassy.fyi), save it to a file, and run again with --token-file <path>" 12
 fi
 
 env_set GLASSY_MEMBER_EMAIL "$EMAIL"
 env_set GLASSY_SELFHOST_TOKEN "$TOKEN"
-env_set GLASSY_VERIFY_CLOUD_URL "$CLOUD_URL"
-ok "Account: $EMAIL  (at ${CLOUD_URL#https://})"
+if [ -n "$CLOUD_URL" ]; then
+  env_set GLASSY_VERIFY_CLOUD_URL "$CLOUD_URL"
+  ok "Account: $EMAIL  (asks ${CLOUD_URL#https://} if the licence service can't be reached)"
+else
+  ok "Account: $EMAIL"
+fi
 
 if [ -z "$(env_get JWT_SECRET)" ]; then env_set JWT_SECRET "$(random_hex)"; made_secret=1; fi
 if [ -z "$(env_get API_KEY_ENCRYPTION_KEY)" ]; then env_set API_KEY_ENCRYPTION_KEY "$(random_hex)"; made_secret=1; fi

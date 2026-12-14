@@ -236,19 +236,22 @@ Glassy self-host is a **single-owner appliance** — the appliance and the cloud
 are two separate systems that share only two things: your email address and a
 pairing token you control. Here's the full flow:
 
-**1. Membership + pairing-token verification (boot, every 30 days).** The
-appliance sends a server-to-server POST to `<GLASSY_VERIFY_CLOUD_URL>/api/verify-selfhost`
-(default `https://app.glassy.fyi/api/verify-selfhost`; Clear members should set
-it to `https://clear.glassy.fyi/api/verify-selfhost`) with body
-`{ "email": "you@example.com", "selfhostToken": "<your pairing token>" }`.
-**No password, no session data, no note content is ever sent.** The cloud looks
-up the email, confirms the account exists (a free account is enough), and verifies the token matches
-the one stored hashed in your account. It returns one of:
+**1. License + pairing-token check (boot, every 30 days).** From 2.74.0 the
+appliance sends a server-to-server POST to `https://licence.glassy.fyi/v1/check`
+with body `{ "email", "token", "installId", "kind", "version", "seatsInUse" }`:
+your email and pairing token, a random id this install made for itself
+(`.install_id` beside the database), whether it is an appliance or the desktop app,
+its version and how many people use it. **No password, no session data, no note
+content is ever sent.** The license service looks for the email on glassy.fyi and on
+Clear (a free account is enough) and lets the pairing token pick the account, so you
+never say where your account lives. It returns one of:
 
 - `{ valid: true, tier: "clear_lifetime", ts, nonce, signature }` — active
   membership + token match. `signature` is an Ed25519 signature over
   `(email|tier|ts|nonce)`
   so the cached result cannot be forged on your disk.
+- the same `valid: true` answer plus `home` (`cloud` or `clear`: which Glassy holds
+  the account, so Cloud Sync goes there without being told).
 - `{ valid: false }` — any failure (no account, no membership, missing/mismatched
   token). The endpoint deliberately does **not** distinguish reasons to prevent
   email + membership enumeration. The specific reason is logged server-side only.
@@ -257,13 +260,16 @@ Generate the pairing token in your Glassy account on the cloud:
 **Settings → Self-hosting → Generate token**.
   • Free and Pro accounts: https://app.glassy.fyi/#/settings?g=account&s=selfhost
   • Clear members:        https://clear.glassy.fyi/#/settings?g=account&s=selfhost
-Paste it into `GLASSY_SELFHOST_TOKEN` in `.env`. If you generated the token on
-Clear, also set `GLASSY_VERIFY_CLOUD_URL=https://clear.glassy.fyi` so the
-appliance verifies against the correct cloud instance. Rotate the token any time
+Paste it into `GLASSY_SELFHOST_TOKEN` in `.env`. Your account's Settings →
+Self-hosting then lists each Glassy that checked in with it. If the license service
+can't be reached, the appliance asks the old address instead
+(`<GLASSY_VERIFY_CLOUD_URL>/api/verify-selfhost` if you set it, otherwise
+app.glassy.fyi and then clear.glassy.fyi), and a failed check never stops Glassy.
+`GLASSY_LICENCE_URL` names another license service (a test rig), or `off`. Rotate the token any time
 from the same page (the old token stops working on the next 30-day re-verification,
 or immediately if you destroy the cache).
 
-The endpoint is rate-limited (10 requests per IP per 15 minutes). The result is
+The license service allows 30 checks an hour per install (the old address: 10 requests per IP per 15 minutes). The result is
 cached to `.membership_cache.json` in the data volume for 30 days when signed,
 or 24 hours when unsigned. If the cloud is unreachable, the appliance falls back
 to the cache (signed caches accepted indefinitely offline; unsigned caches up to
@@ -1328,9 +1334,10 @@ actually likely**, and it is the one people skip.
 
 ### "Membership verification failed" — even though the token is correct
 
-The appliance verifies `GLASSY_MEMBER_EMAIL` + `GLASSY_SELFHOST_TOKEN` against
-the cloud at boot. That endpoint is **rate-limited (10 requests / 15 min /
-IP)**, and to prevent account enumeration the cloud returns the same generic
+The appliance checks `GLASSY_MEMBER_EMAIL` + `GLASSY_SELFHOST_TOKEN` with
+licence.glassy.fyi at boot. That check is **rate-limited (30 an hour per install;
+the old cloud address, 10 requests / 15 min / IP)**, and to prevent account
+enumeration it returns the same generic
 `valid:false` for every failure — including when you are temporarily
 rate-limited with a perfectly valid token.
 

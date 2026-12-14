@@ -163,12 +163,16 @@ if ($TokenFile) {
 if (-not $Token) { $Token = Get-EnvValue 'GLASSY_SELFHOST_TOKEN' }
 
 switch -Regex ($Cloud) {
-  '^$'      { $CloudUrl = Get-EnvValue 'GLASSY_VERIFY_CLOUD_URL'; if (-not $CloudUrl) { $CloudUrl = 'https://app.glassy.fyi' } }
+  '^$'      { $CloudUrl = Get-EnvValue 'GLASSY_VERIFY_CLOUD_URL' }
   '^app$'   { $CloudUrl = 'https://app.glassy.fyi' }
   '^clear$' { $CloudUrl = 'https://clear.glassy.fyi' }
   '^http'   { $CloudUrl = $Cloud.TrimEnd('/') }
   default   { Stop-Install '-Cloud takes app, clear, or a full https:// address.' '' 12 }
 }
+
+# Since 2.74.0 the appliance asks licence.glassy.fyi, which finds the account on glassy.fyi or
+# Clear by itself; -Cloud stays only for an owner who wants a fallback address.
+$TokenPage = if ($CloudUrl) { $CloudUrl } else { 'https://app.glassy.fyi' }
 
 $interactive = (-not $Yes) -and [Environment]::UserInteractive
 if (-not $Email) {
@@ -179,17 +183,22 @@ if (-not $Token) {
   if ($interactive) {
     Write-Host ''
     Write-Host '  Your pairing token ties this Glassy to your account.'
-    Write-Host "  Make one at $CloudUrl/#/settings?g=account&s=selfhost  (Settings > Account > Self-hosting > Generate token)"
+    Write-Host "  Make one at $TokenPage/#/settings?g=account&s=selfhost  (Settings > Account > Self-hosting > Generate token)"
+    Write-Host '  A Clear member makes it at https://clear.glassy.fyi the same way.'
     $secure = Read-Host '  Paste it here (it will not be shown)' -AsSecureString
     $Token = [System.Net.NetworkCredential]::new('', $secure).Password
   }
-  if (-not $Token) { Stop-Install 'Glassy needs your pairing token.' "Make one at $CloudUrl/#/settings?g=account&s=selfhost, save it to a file, and run again with -TokenFile <path>" 12 }
+  if (-not $Token) { Stop-Install 'Glassy needs your pairing token.' "Make one at $TokenPage/#/settings?g=account&s=selfhost (Clear members: clear.glassy.fyi), save it to a file, and run again with -TokenFile <path>" 12 }
 }
 
 Set-EnvValue 'GLASSY_MEMBER_EMAIL' $Email
 Set-EnvValue 'GLASSY_SELFHOST_TOKEN' $Token
-Set-EnvValue 'GLASSY_VERIFY_CLOUD_URL' $CloudUrl
-Ok "Account: $Email  (at $($CloudUrl -replace '^https://',''))"
+if ($CloudUrl) {
+  Set-EnvValue 'GLASSY_VERIFY_CLOUD_URL' $CloudUrl
+  Ok "Account: $Email  (asks $($CloudUrl -replace '^https://','') if the licence service can't be reached)"
+} else {
+  Ok "Account: $Email"
+}
 
 $made = $false
 if (-not (Get-EnvValue 'JWT_SECRET')) { Set-EnvValue 'JWT_SECRET' (New-HexSecret); $made = $true }

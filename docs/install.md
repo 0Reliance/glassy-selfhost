@@ -52,7 +52,6 @@ Useful options:
 |---|---|
 | `--check` | Only checks the machine. Changes nothing. |
 | `--port 3005` | Use another port if 3000 is taken. |
-| `--cloud clear` | Your account is on Clear. |
 | `--with-ollama` | Also start Ollama, so AI can run on this machine. |
 
 You can run the installer again at any time. It keeps every value you already set and never
@@ -91,11 +90,10 @@ If you would rather not run a script, this is everything it does.
 git clone https://github.com/0Reliance/glassy-selfhost.git
 cd glassy-selfhost
 cp .env.example .env
-# Edit .env — fill in six required fields:
-#   GLASSY_TAG=v2.73.5                          (already set; leave it)
+# Edit .env — fill in five required fields:
+#   GLASSY_TAG=v2.74.0                          (already set; leave it)
 #   GLASSY_MEMBER_EMAIL=you@example.com          (your Glassy account email)
 #   GLASSY_SELFHOST_TOKEN=<your pairing token>   (from step 1)
-#   GLASSY_VERIFY_CLOUD_URL=https://app.glassy.fyi   (Clear accounts: https://clear.glassy.fyi)
 #   JWT_SECRET=<run: openssl rand -hex 32>
 #   API_KEY_ENCRYPTION_KEY=<run: openssl rand -hex 32>
 docker compose up -d

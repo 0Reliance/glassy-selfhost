@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.74.0 | 2026-12-14 | Your Glassy finds your account by itself |
 | v2.73.5 | 2026-12-14 | One place answers every self-hosted Glassy's licence check |
 | v2.73.3 | 2026-12-13 | Groundwork for one place that keeps every Glassy's licence |
 | v2.73.2 | 2026-12-13 | Search by meaning works on Glassy's cloud after you reload |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.65.28 | 2026-11-18 | No sign-in token in an address, tags anywhere, and words that match the app |
 | v2.65.27 | 2026-11-17 | Every plan, said plainly |
 | v2.65.26 | 2026-11-16 | New accounts start with a welcome that teaches Glassy |
-| v2.65.25 | 2026-11-15 | Boards behave, links between notes are real links, and Glassy stops overstating what it checked |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.

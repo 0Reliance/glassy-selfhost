@@ -62,7 +62,7 @@ Glassy reads its settings from `.env` in the Glassy folder. After changing it, r
 | `GLASSY_TAG` | The released version to run. `.env.example` names the current one. Never `latest`. |
 | `GLASSY_MEMBER_EMAIL` | Your Glassy account email. Any account, free included. |
 | `GLASSY_SELFHOST_TOKEN` | Your pairing token, from Settings → Account → Self-hosting on your cloud account. |
-| `GLASSY_VERIFY_CLOUD_URL` | Where your account lives: `https://app.glassy.fyi`, or `https://clear.glassy.fyi` for Clear. |
+| `GLASSY_VERIFY_CLOUD_URL` | Optional. Glassy checks its license at `https://licence.glassy.fyi`, which finds your account on glassy.fyi or Clear by itself. If you set this, it is the address asked when that service can't be reached. |
 | `JWT_SECRET` | Signs your sign-in sessions. Made by the installer. Changing it signs everyone out. |
 | `API_KEY_ENCRYPTION_KEY` | Locks the AI keys you save. Made by the installer. Don't change it, or saved keys stop working. |
 

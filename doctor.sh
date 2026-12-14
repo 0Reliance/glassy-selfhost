@@ -148,7 +148,7 @@ fi
 case "$(json_field "$instance" membershipState)" in
   verified) add ok account "Your Glassy account is confirmed" ;;
   *) add attention account "Glassy couldn't confirm your account at the last start. Everything on this machine still works." \
-       "Check GLASSY_MEMBER_EMAIL, GLASSY_SELFHOST_TOKEN and GLASSY_VERIFY_CLOUD_URL in .env, then: docker compose restart glassy" ;;
+       "Check GLASSY_MEMBER_EMAIL and GLASSY_SELFHOST_TOKEN in .env, then: docker compose restart glassy" ;;
 esac
 
 if docker exec glassy test -f /app/data/.initial_admin_password 2>/dev/null; then

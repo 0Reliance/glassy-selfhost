@@ -40,10 +40,12 @@ services:
       # Prevents anyone who merely knows your email from spinning up an
       # unlocked instance using your account.
       - GLASSY_SELFHOST_TOKEN=${GLASSY_SELFHOST_TOKEN:?set GLASSY_SELFHOST_TOKEN — generate one in your Glassy account under Settings → Self-hosting}
-      # Cloud verification URL. Defaults to the public SaaS (app.glassy.fyi).
-      # Clear members must set this to https://clear.glassy.fyi so the
-      # appliance verifies against the cloud where their account lives.
-      - GLASSY_VERIFY_CLOUD_URL=${GLASSY_VERIFY_CLOUD_URL:-https://app.glassy.fyi}
+      # Optional. The license check goes to licence.glassy.fyi, which finds the
+      # account on glassy.fyi or Clear by itself. If set, this is the address
+      # asked when that service can't be reached (see .env.example).
+      - GLASSY_VERIFY_CLOUD_URL=${GLASSY_VERIFY_CLOUD_URL:-}
+      # Optional. Another license service address (a test rig), or "off".
+      - GLASSY_LICENCE_URL=${GLASSY_LICENCE_URL:-}
       # Identity: activates single-user gating (no registration, no commerce,
       # owner auto-unlocked). Hardcoded here (not a ${VAR} substitution) so
       # it cannot be overridden via .env. Even if someone runs the public GHCR

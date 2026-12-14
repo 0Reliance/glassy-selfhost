@@ -55,9 +55,10 @@ Everything on your machine works. Glassy will ask again the next time it starts.
 1. Check `GLASSY_MEMBER_EMAIL` and `GLASSY_SELFHOST_TOKEN` in `.env`. The token is shown once
    when you make it; if you've lost it, make a new one in Settings → Account → Self-hosting on
    your cloud account.
-2. If your account is on Clear, `GLASSY_VERIFY_CLOUD_URL` must be `https://clear.glassy.fyi`.
-3. After several tries with a wrong token, wait 15 minutes before trying the right one.
-4. `docker compose restart glassy`
+2. After several tries with a wrong token, wait 15 minutes before trying the right one.
+3. `docker compose restart glassy`
+
+You don't need to say whether your account is on glassy.fyi or Clear: Glassy finds it by itself.
 
 ## A banner says "You are on the cloud", or settings are missing
 

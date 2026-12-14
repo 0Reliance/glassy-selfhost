@@ -57,7 +57,7 @@ Safe without asking: reading logs, `docker compose restart glassy`, `docker comp
 | "Registration is closed" | Expected. A self-host has one account unless the person has a seat pack. | Sign in with the existing account |
 | The person forgot their password | | [../docs/accounts.md](../docs/accounts.md#if-you-forget-your-password). Ask before resetting. |
 | A two-step code is refused though it is right | The machine's clock is off | Compare `date -u` with `docker compose exec glassy date -u` and a trusted clock. Fix the machine's time sync, restart Glassy. Do not re-enrol first. |
-| `note  Glassy couldn't confirm your account` | The email or pairing token does not match, the wrong cloud address is set, or the cloud could not be reached | Glassy works regardless. Check `GLASSY_MEMBER_EMAIL`, `GLASSY_SELFHOST_TOKEN`, and `GLASSY_VERIFY_CLOUD_URL` (`https://clear.glassy.fyi` for Clear accounts) with the person. After a wrong token, wait 15 minutes before trying a corrected one, then `docker compose restart glassy`. |
+| `note  Glassy couldn't confirm your account` | The email or pairing token does not match, or the license service and the cloud could not be reached | Glassy works regardless. Check `GLASSY_MEMBER_EMAIL` and `GLASSY_SELFHOST_TOKEN` with the person (Glassy finds the account on glassy.fyi or Clear by itself; if `GLASSY_VERIFY_CLOUD_URL` is set, it must name the Glassy that holds the account). After a wrong token, wait 15 minutes before trying a corrected one, then `docker compose restart glassy`. |
 
 ## 5. Agents
 
