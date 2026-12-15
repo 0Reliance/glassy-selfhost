@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.76.0 | 2026-12-15 | The free account is the only trial, and Extension becomes Apps |
 | v2.75.0 | 2026-12-15 | Link Glassy Desktop to your account |
 | v2.74.2 | 2026-12-15 | Add Glassy Capture from the Chrome Web Store |
 | v2.74.1 | 2026-12-14 | Your data export works again |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.67.0 | 2026-11-26 | Your agents on our cloud: a key for each, questions under Decisions, nothing published without your yes |
 | v2.66.1 | 2026-11-22 | After you buy a seat pack, the Store shows how to add your people |
 | v2.66.0 | 2026-11-20 | People: one way to run a Glassy with several people; every look stays readable |
-| v2.65.29 | 2026-11-18 | What you save from the web is searchable, stays signed in and lands once; search explains itself only when it should |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.
