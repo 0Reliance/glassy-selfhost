@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.75.0 | 2026-12-15 | Link Glassy Desktop to your account |
 | v2.74.2 | 2026-12-15 | Add Glassy Capture from the Chrome Web Store |
 | v2.74.1 | 2026-12-14 | Your data export works again |
 | v2.74.0 | 2026-12-14 | Your Glassy finds your account by itself |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.66.1 | 2026-11-22 | After you buy a seat pack, the Store shows how to add your people |
 | v2.66.0 | 2026-11-20 | People: one way to run a Glassy with several people; every look stays readable |
 | v2.65.29 | 2026-11-18 | What you save from the web is searchable, stays signed in and lands once; search explains itself only when it should |
-| v2.65.28 | 2026-11-18 | No sign-in token in an address, tags anywhere, and words that match the app |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.
