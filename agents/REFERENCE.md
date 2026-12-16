@@ -115,7 +115,7 @@ The same MCP server serves **two origins** with deliberately different shapes.
 `GET /api/capabilities` tells you which one you are talking to (`mcp.mounted`,
 `mcp.cloudGatedTools`, `agentIdentity.mode`) — read it before assuming.
 
-| | **Appliance** (`http://localhost:3000/mcp`) | **Cloud** (`https://app.glassy.fyi/mcp`, `https://clear.glassy.fyi/mcp`) |
+| | **Appliance** (`http://localhost:3000/mcp`) | **Cloud** (`https://glassy.fyi/mcp`, `https://clear.glassy.fyi/mcp`) |
 |---|---|---|
 | Key model | Named per-agent keys + instance key — ask for a named key if you will write | Named per-agent keys + the account's own key. How many named keys a person can hold depends on their plan (`agentPolicy.rows.<row>.maxAgentKeys`); a key can have an end date |
 | Identity | Named keys are pinned and verified; the instance key is self-declared | The same: named keys are pinned and verified; the account's own key is self-declared |
