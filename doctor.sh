@@ -159,9 +159,9 @@ fi
 # ── Agents and search ────────────────────────────────────────────────────────
 caps="$(http_get "$BASE/api/capabilities" || true)"
 if printf '%s' "$caps" | grep -q '"mountState":"mounted"'; then
-  add ok agents "Agent access is on ($BASE/mcp)"
+  add ok agents "Connect your AI is on ($BASE/mcp)"
 else
-  add attention agents "Agent access (MCP) is off, so assistants can't connect." "Remove ENABLE_MCP_SERVER=false from .env if it is there, then: docker compose up -d"
+  add attention agents "Connect your AI (MCP) is off, so assistants can't connect." "Remove ENABLE_MCP_SERVER=false from .env if it is there, then: docker compose up -d"
 fi
 
 ollama_up=0

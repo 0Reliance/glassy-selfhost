@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.80.3 | 2026-12-16 | Agents name the right page: Connect your AI |
 | v2.80.2 | 2026-12-16 | Deleted items leave the search index |
 | v2.80.1 | 2026-12-16 | Getting a plan brings a hidden account fully back |
 | v2.80.0 | 2026-12-16 | One record of every purchase, and lifetime plans that stay |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.68.2 | 2026-12-01 | Open the Clear members’ site signed in, and clearer Listen and search |
 | v2.68.1 | 2026-11-30 | A clearer sign-up page, plainer Import and export buttons, and no "beta" on Self-Host |
 | v2.68.0 | 2026-11-30 | Listen: record from any page and take notes beside it |
-| v2.67.4 | 2026-11-28 | Agent dispatch knows your agents have keys |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.

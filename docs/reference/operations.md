@@ -1172,7 +1172,7 @@ Database migrations apply automatically on start. There is no downtime during a 
 `GLASSY_TAG` is **required** and must name a released version (e.g.
 `GLASSY_TAG=v2.40.7`) — `docker compose` refuses to start without it. **Do not use
 `latest`**: that floating tag is the hosted build and is rebuilt on every push
-to `main` without the self-host build-time flags, which hides the Agent access
+to `main` without the self-host build-time flags, which hides the Connect your AI
 (MCP), Second Brain and Agent dispatch settings. 
 
 **Hands-off updates (optional).** With `GLASSY_TAG` pinned to an immutable
