@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.80.2 | 2026-12-16 | Deleted items leave the search index |
 | v2.80.1 | 2026-12-16 | Getting a plan brings a hidden account fully back |
 | v2.80.0 | 2026-12-16 | One record of every purchase, and lifetime plans that stay |
 | v2.79.0 | 2026-12-16 | A first visit keeps what you type, Add User works in cloud Admin, and Glassy Licence starts its own purchase record |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.68.1 | 2026-11-30 | A clearer sign-up page, plainer Import and export buttons, and no "beta" on Self-Host |
 | v2.68.0 | 2026-11-30 | Listen: record from any page and take notes beside it |
 | v2.67.4 | 2026-11-28 | Agent dispatch knows your agents have keys |
-| v2.67.3 | 2026-11-27 | Agent Review and Agent access say what they mean |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.
