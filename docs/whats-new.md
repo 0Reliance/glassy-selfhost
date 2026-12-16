@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.78.0 | 2026-12-16 | Seat packs and the Pair each come with a year, and Admin's user controls work end to end |
 | v2.77.0 | 2026-12-15 | Glassy Desktop is on sale |
 | v2.76.0 | 2026-12-15 | The free account is the only trial, and Extension becomes Apps |
 | v2.75.0 | 2026-12-15 | Link Glassy Desktop to your account |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.67.2 | 2026-11-27 | A question left waiting reminds you on our cloud too, in plain words |
 | v2.67.1 | 2026-11-27 | Answer a publish question at home and it publishes on our cloud; agents are told which Glassy they're on |
 | v2.67.0 | 2026-11-26 | Your agents on our cloud: a key for each, questions under Decisions, nothing published without your yes |
-| v2.66.1 | 2026-11-22 | After you buy a seat pack, the Store shows how to add your people |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.
