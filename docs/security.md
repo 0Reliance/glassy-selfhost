@@ -9,7 +9,7 @@ keys you save, which are stored locked. All of it is in one Docker volume on you
 
 | What | When | What is sent |
 |---|---|---|
-| The account check | When Glassy starts, at most once every 30 days when it succeeds | Your account email and pairing token. No password, no notes. |
+| The account check | When Glassy starts, at most once every 30 days when it succeeds | To Glassy Licence (`licence.glassy.fyi`): your account email, your pairing token, a random id this install made for itself, its version and how many people use it. No password, no notes, no names. If that service can't answer, the same check goes to glassy.fyi or Clear. |
 | AI services you chose | When you use them | What you ask, to the provider whose key you added. Nothing if you use your device or your own Ollama. |
 | Cloud Sync | Only if you turn it on | The kinds of items you chose, to the Glassy you paired with |
 | Things you add that live elsewhere | When you use them | Calendar feeds you subscribe to, links you save, model downloads |

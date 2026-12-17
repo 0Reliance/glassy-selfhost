@@ -10,9 +10,14 @@ machine. Nothing about your notes, your password or your sessions is sent anywhe
 
 ## What Glassy checks with your account
 
-When Glassy starts, it asks the Glassy cloud one question: does this account exist, and is
-this its pairing token? It sends your email and the token. It sends no password and no notes.
+When Glassy starts, it asks Glassy Licence (`licence.glassy.fyi`) one question: does this
+account exist, and is this its pairing token? Glassy Licence finds your account on glassy.fyi or
+on Clear by itself. The check sends your email, the token, a random id this install made for
+itself, its version and how many people use it. It sends no password, no notes and no names.
 
+- You can see every Glassy that checked in with your token, and when, in Settings → Account →
+  Self-hosting on glassy.fyi (or Clear).
+- If Glassy Licence can't be reached, Glassy asks your account's own Glassy instead.
 - The answer is kept for 30 days, so Glassy works offline within that time.
 - If Glassy can't confirm your account, it starts anyway and everything on your machine
   works. It asks again at the next start.
