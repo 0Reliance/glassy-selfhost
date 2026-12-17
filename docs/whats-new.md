@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.81.0 | 2026-12-17 | Search and Related notes show what matters; Ollama recovers by itself |
 | v2.80.3 | 2026-12-16 | Agents name the right page: Connect your AI |
 | v2.80.2 | 2026-12-16 | Deleted items leave the search index |
 | v2.80.1 | 2026-12-16 | Getting a plan brings a hidden account fully back |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.68.3 | 2026-12-01 | The Pair is always yours to keep, and agents get Glassy's house rules wherever they run |
 | v2.68.2 | 2026-12-01 | Open the Clear members’ site signed in, and clearer Listen and search |
 | v2.68.1 | 2026-11-30 | A clearer sign-up page, plainer Import and export buttons, and no "beta" on Self-Host |
-| v2.68.0 | 2026-11-30 | Listen: record from any page and take notes beside it |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.
