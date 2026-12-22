@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.82.2 | 2026-12-22 | A cancelled purchase gives nothing, and a lifetime plan stays |
 | v2.82.1 | 2026-12-22 | Memberships reach the right account, and Glassy Desktop finishes its updates |
 | v2.82.0 | 2026-12-19 | Workspaces for every plan, a Sales view for the cloud owner, quieter logs |
 | v2.81.0 | 2026-12-17 | Search and Related notes show what matters; Ollama recovers by itself |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.68.6 | 2026-12-04 | Listen and drawing that work on tablets and phones |
 | v2.68.5 | 2026-12-02 | 2.68.4, with a flagged build tool updated |
 | v2.68.4 | 2026-12-02 | A link of its own for every public article, recording and saved link, and repairs for phones and Obsidian |
-| v2.68.3 | 2026-12-01 | The Pair is always yours to keep, and agents get Glassy's house rules wherever they run |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.
