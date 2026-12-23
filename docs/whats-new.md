@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.83.0 | 2026-12-23 | Connect your browser with Allow, and one Apps page for everything you connect |
 | v2.82.2 | 2026-12-22 | A cancelled purchase gives nothing, and a lifetime plan stays |
 | v2.82.1 | 2026-12-22 | Memberships reach the right account, and Glassy Desktop finishes its updates |
 | v2.82.0 | 2026-12-19 | Workspaces for every plan, a Sales view for the cloud owner, quieter logs |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.68.7 | 2026-12-05 | Share into Glassy from your phone, and a tidier tablet and phone |
 | v2.68.6 | 2026-12-04 | Listen and drawing that work on tablets and phones |
 | v2.68.5 | 2026-12-02 | 2.68.4, with a flagged build tool updated |
-| v2.68.4 | 2026-12-02 | A link of its own for every public article, recording and saved link, and repairs for phones and Obsidian |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.
