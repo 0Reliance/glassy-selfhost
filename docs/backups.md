@@ -1,7 +1,7 @@
 # Backups
 
 Your notes live in one Docker volume on this machine, named `glassy-selfhost_glassy-data`. It
-holds the database, your images and recordings, and Glassy's own backups.
+holds the database, your images, recordings, PDF and Word files, and Glassy's own backups.
 
 ## What Glassy does by itself
 
@@ -16,7 +16,7 @@ somewhere else.
 
 ## Keep a copy somewhere else
 
-This saves everything (database, images, recordings and the nightly copies) into one file in
+This saves everything (database, images, recordings, PDF and Word files, and the nightly copies) into one file in
 the current folder. Glassy is stopped for the few seconds it takes, so the copy is whole:
 
 ```bash

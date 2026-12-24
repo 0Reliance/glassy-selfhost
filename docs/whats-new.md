@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.85.0 | 2026-12-24 | PDF and Word files, and nobody's words are lost |
 | v2.84.0 | 2026-12-23 | One page for your agents, and a real conversation with each of them |
 | v2.83.0 | 2026-12-23 | Connect your browser with Allow, and one Apps page for everything you connect |
 | v2.82.2 | 2026-12-22 | A cancelled purchase gives nothing, and a lifetime plan stays |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.70.0 | 2026-12-08 | Agents you can see and trust: who wrote what, and agents that act only as the person who asked |
 | v2.69.0 | 2026-12-06 | Voice notes get their words on phones, tablets and long recordings |
 | v2.68.7 | 2026-12-05 | Share into Glassy from your phone, and a tidier tablet and phone |
-| v2.68.6 | 2026-12-04 | Listen and drawing that work on tablets and phones |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.
