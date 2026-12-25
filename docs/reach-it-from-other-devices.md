@@ -20,6 +20,10 @@ CORS_ORIGINS=http://localhost:3000,<the same address>
 List every address you use in `CORS_ORIGINS`, separated by commas. Then `docker compose up -d`.
 If the page loads but sign-in doesn't work, this is the line to check.
 
+**Use an `https://` address if you want to record voice notes on a phone.** Phones and browsers
+allow the microphone only on an `https://` address (or on the machine itself, at `localhost`). At
+an `http://` address everything else works, and the recorder says why it can't start.
+
 ## Tailscale
 
 [Tailscale](https://tailscale.com/) links your own devices privately. No ports to open, and
@@ -32,21 +36,37 @@ curl -fsSL https://tailscale.com/install.sh | sh
 sudo tailscale up
 ```
 
+Then let Tailscale give Glassy an `https://` address. It gets the certificate and renews it:
+
+```bash
+sudo tailscale serve --bg --https=443 http://localhost:3000
+```
+
+If your Tailscale account doesn't have HTTPS turned on yet, turn on **HTTPS Certificates** on the
+[DNS page](https://console.tailscale.com/admin/dns) of Tailscale's console, then run the command
+again. Tailscale publishes the names of machines that have a certificate, so give the machine a
+name you don't mind others seeing. Only your own devices can open the address.
+
 Install Tailscale on your other devices too. Then, in `.env`:
 
 ```env
-APP_URL=http://<this-machine>.<your-tailnet>.ts.net:3000
-CORS_ORIGINS=http://localhost:3000,http://<this-machine>.<your-tailnet>.ts.net:3000
+APP_URL=https://<this-machine>.<your-tailnet>.ts.net
+CORS_ORIGINS=http://localhost:3000,https://<this-machine>.<your-tailnet>.ts.net
+TRUST_PROXY=1
 ```
 
-Open that address from any of your devices. To run Tailscale as part of the Glassy stack
+Run `docker compose up -d`, then open the `https://` address from any of your devices. If you used
+the older `http://…:3000` address before, open the new one on your phone and install Glassy from
+there again: a phone treats it as a different site.
+
+To run Tailscale as part of the Glassy stack
 instead of on the machine, use the `docker-compose.tailscale.yml` overlay; its header explains
 the settings.
 
 ## Netbird
 
-[Netbird](https://netbird.io/) works the same way. Use its address in `APP_URL` and
-`CORS_ORIGINS`.
+[Netbird](https://netbird.io/) links your devices the same way. Use its address in `APP_URL` and
+`CORS_ORIGINS`. To record voice notes on a phone, put HTTPS in front of it as well.
 
 ## Cloudflare Tunnel
 

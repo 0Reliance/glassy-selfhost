@@ -91,7 +91,7 @@ git clone https://github.com/0Reliance/glassy-selfhost.git
 cd glassy-selfhost
 cp .env.example .env
 # Edit .env — fill in five required fields:
-#   GLASSY_TAG=v2.86.1                          (already set; leave it)
+#   GLASSY_TAG=v2.86.2                          (already set; leave it)
 #   GLASSY_MEMBER_EMAIL=you@example.com          (your Glassy account email)
 #   GLASSY_SELFHOST_TOKEN=<your pairing token>   (from step 1)
 #   JWT_SECRET=<run: openssl rand -hex 32>

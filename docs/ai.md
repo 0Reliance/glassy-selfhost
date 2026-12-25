@@ -89,10 +89,12 @@ come from ("Transcribes with: …"). In order:
    `OLLAMA_TRANSCRIPTION_MODEL` to pin one. This needs a recent Ollama.
 4. **Whisper in the browser**, on a computer only (about 150 MB, downloaded once).
 
-Phones and tablets use 1–3: they upload the recording and the server makes the words. A long
-recording is saved first, then transcribed in parts of about five minutes, so it fits every
+Phones and tablets use 1–3: they save the recording first, and the server makes the words. They
+need an `https://` address for the microphone ([how to get one](reach-it-from-other-devices.md#tailscale)).
+A long recording on a computer is also saved first, then transcribed in parts of about five minutes, so it fits every
 provider's limit; its card says "Words on the way…" until they arrive. With nothing set up, the
-recording is kept with its audio, and **Transcribe** in the Voice studio makes its words later.
+recording is kept with its audio, and **Transcribe** in the Voice studio makes its words later. With nothing set up you can still speak a
+note on a phone: open a note and use the microphone on the phone's own keyboard.
 
 **Whisper on this machine, with no key.** Start Glassy with the Whisper file added:
 
