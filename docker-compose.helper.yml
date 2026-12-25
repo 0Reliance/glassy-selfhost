@@ -5,7 +5,7 @@
 #   docker compose -f docker-compose.yml -f docker-compose.ollama.yml -f docker-compose.helper.yml up -d
 #
 # In .env first:
-#   HELPER_GLASSY_KEY   an agent key made for it in Glassy (Settings > Connections & data), named Helper
+#   HELPER_GLASSY_KEY   an agent key made for it in Glassy (Settings > Connections), named Helper
 #   HELPER_TOKEN        a long random string, also pasted into its connection on the Agents page
 #   HELPER_MODEL        a model it was tested with: qwen3.5:9b, or gpt-oss:20b with 16 GB or more
 # Glassy Helper is licensed under the Business Source License 1.1, the same terms as Glassy.

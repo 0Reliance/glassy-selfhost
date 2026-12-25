@@ -43,7 +43,7 @@ Nobody else can register.
 Email is off on a self-host, so there is no reset link. There are two ways back in.
 
 **You set up a recovery key.** On the sign-in screen choose "Use secret recovery key". You can
-make one in Settings → Connections & data → Import & export. Do it now, before you need it.
+make one in Settings → Data and search → Import & export. Do it now, before you need it.
 
 **You didn't.** Reset the password from the machine itself. This keeps all your notes. Run it
 from the Glassy folder, with your account email and a temporary password of your choosing:
@@ -79,8 +79,10 @@ Sign in with the temporary password. Glassy asks you to choose a new one straigh
 
 ## Two-step sign-in
 
-Turn it on in Settings → Account → Security. Glassy gives you ten recovery codes, shown once.
-Keep them somewhere safe.
+Turn it on in Settings → Account → Security. Glassy shows a square code to scan, then ten recovery
+codes, once. Keep them somewhere other than your phone: each one signs you in once if you lose it.
+On the sign-in screen, choose **Use a recovery code**. For a new set, choose **Get new codes** in
+the same place in Settings.
 
 If a code is refused though it is right, the clock on this machine is probably off. See
 [Troubleshooting](troubleshooting.md#a-two-step-code-is-refused).

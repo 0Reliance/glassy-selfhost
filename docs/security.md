@@ -57,7 +57,7 @@ Glassy, not to the public.
 ## Agents
 
 Each assistant gets its own key, which you can make read-only and can revoke at any time in
-Settings → Connections & data → Connect your AI → Advanced: agent keys and setup files. A key works only on this Glassy. See
+Settings → Connections → Connect your AI → Advanced: agent keys and setup files. A key works only on this Glassy. See
 [Agents in your Glassy](agents.md).
 
 ## Report a security problem

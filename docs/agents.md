@@ -5,7 +5,7 @@ their work where you can see it, and ask you when a choice is yours.
 
 ## Connect an assistant
 
-1. Open **Settings → Connections & data → Connect your AI → Advanced: agent keys and setup files**.
+1. Open **Settings → Connections → Connect your AI → Advanced: agent keys and setup files**.
 2. Under **Agent keys**, choose which app is connecting and give the key the assistant's name.
 3. Tick **Read-only** if it should search and recall but never write.
 4. Choose **Create key**, then copy the setup the panel shows for that app into the assistant.
@@ -90,7 +90,7 @@ people's requests the same way.
 It needs a model of about 9B or larger. It was tested with `qwen3.5:9b`, and with `gpt-oss:20b` on
 a machine with 16 GB of memory or more. The first request can take a minute while the model starts.
 
-1. In Glassy, make an agent key named **Helper** (**Settings → Connections & data**).
+1. In Glassy, make an agent key named **Helper** (**Settings → Connections**).
 2. In `.env`, set `HELPER_GLASSY_KEY` to that key, `HELPER_TOKEN` to a long random string, and
    `HELPER_MODEL` if you want a model other than `qwen3.5:9b`. Pull the model in Ollama first.
 3. Start it with the other files:
@@ -106,7 +106,7 @@ Glassy.
 ## Letting Glassy hand work to an agent
 
 The other direction is called dispatch: Glassy starts a task on an agent you run, from a
-calendar event or a button. Set it up in **Settings → Connections & data → Agent dispatch**.
+calendar event or a button. Set it up in **Settings → Connections → Connect your AI**, under **Agent dispatch**.
 The technical details are in the [agent reference](../agents/REFERENCE.md#connecting-an-agent-as-a-dispatch-target).
 
 ## Agents on Glassy's cloud

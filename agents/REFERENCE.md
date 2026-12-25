@@ -63,9 +63,10 @@ A **self-hosted Glassy instance** — a private notes / knowledge
 base / scheduling workspace with an AI integration layer. It ships its own
 **MCP server** with three surfaces, not one:
 
-- **55 tools** — 42 registered everywhere; the four people tools,
-  `glassy_upload_image` and the eight admin tools are self-host only, because what they
-  terminate in (several people on one Glassy, files on the owner's machine) is not served
+- **55 tools** — 39 registered everywhere; the four people tools,
+  `glassy_upload_image`, the three live Obsidian vault tools and the eight admin tools are
+  self-host only, because what they terminate in (several people on one Glassy, files and a
+  vault on the owner's machine) is not served
   on cloud. Full table below.
 - **4 prompts** — server-authored instruction templates. Named and explained in
   [*Prompts*](#the-4-prompts-a-separate-surface-from-tools) below.
@@ -104,8 +105,8 @@ URL:     http://localhost:3000/mcp
 Auth:    Authorization: Bearer <mcp-key>
 ```
 
-Both kinds of key live in **one** panel: **Settings → Connections & data → Connect your AI → Advanced: agent keys and setup files**.
-("Connections & data" is the group; "Connect your AI" is the page, renamed from "Agent access (MCP)" in 2.73.0.) Agent
+Both kinds of key live in **one** panel: **Settings → Connections → Connect your AI → Advanced: agent keys and setup files**.
+("Connections" is the group; "Connect your AI" is the page, renamed from "Agent access (MCP)" in 2.73.0.) Agent
 keys are at the top, the shared key below them. Either can be revoked from
 there, and both are scoped to this Glassy only.
 
@@ -119,7 +120,7 @@ The same MCP server serves **two origins** with deliberately different shapes.
 |---|---|---|
 | Key model | Named per-agent keys + instance key — ask for a named key if you will write | Named per-agent keys + the account's own key. How many named keys a person can hold depends on their plan (`agentPolicy.rows.<row>.maxAgentKeys`); a key can have an end date |
 | Identity | Named keys are pinned and verified; the instance key is self-declared | The same: named keys are pinned and verified; the account's own key is self-declared |
-| Tools | All 55 | 42 — the people tools, `glassy_upload_image` and the admin tools are withheld (403 `FEATURE_NOT_AVAILABLE` if you try; the manifest names them in `cloudGatedTools`) |
+| Tools | All 55 | 39 — the people tools, `glassy_upload_image`, the live Obsidian vault tools and the admin tools are withheld (403 `FEATURE_NOT_AVAILABLE` if you try; the manifest names them in `cloudGatedTools`) |
 | Budget | No tool-call budget — the owner's hardware | An hourly allowance per person, shared by all of their agents and larger on a paid plan, plus limits on open questions and notices (`agentPolicy`). Past it, calls answer `429` with a JSON-RPC error until the hour rolls over |
 | Publishing | Direct | **Asks first.** Making a note or document public saves it private and puts the question "Publish …?" under Decisions; the person's answer publishes it. A paid plan can let one key publish without asking |
 | Search corpus | The owner's corpus, locally indexed | The owner's corpus, searched with the search model that workspace declared, or by words alone if it has none |
@@ -1173,7 +1174,7 @@ reason it stopped working — and it was a privilege escalation, not a feature.
   few legacy call sites on self-host; use `127.0.0.1` or the tailnet host
   where possible.
 - Cloud sync is intentionally OFF until a credential exists: the peer-minted
-  sync token pasted in Settings → Cloud Sync (stored **encrypted** on the
+  sync token pasted in Settings → Connections → Another Glassy (stored **encrypted** on the
   `sync_peers` row, resolved per cycle — no restart) or the bootstrap/legacy
   `GLASSY_SYNC_TOKEN` env var. `/api/sync-token/settings` reports `hasToken`
   and `GET /api/sync-token/health` reports `credentialSource: settings | env |
@@ -1400,7 +1401,7 @@ syncing with each other with no Glassy server in between.
 
 - It is a one-time purchase, made in the store on their Glassy cloud account. A pair that is set
   up keeps running whatever happens to a membership.
-- The setup steps are in [PAIRING.md](../PAIRING.md), and in the app under Settings → Account → Zero Reliance Pair.
+- The setup steps are in [PAIRING.md](../PAIRING.md), and in the app under Settings → Connections → Zero Reliance Pair.
 - It does not change how the account is confirmed at start. One setting names the Glassy to sync
   with; a different one names where the account lives.
 - For the price, send them to the store or https://glassy.fyi/pricing. Do not quote one.

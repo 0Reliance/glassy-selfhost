@@ -29,7 +29,7 @@ It never opens your vault to the network.
 Test Connection checks the whole path: Glassy to the extension to Obsidian. Green means both
 halves work.
 
-In Glassy, Settings → Connections & data → Obsidian vault now says Obsidian is connected
+In Glassy, Settings → Connections → Obsidian vault now says Obsidian is connected
 through the browser extension. There is nothing to set in that panel on a self-host; the
 address and key live in the extension, on your computer, and are never sent to Glassy.
 

@@ -621,7 +621,7 @@ DELETE FROM document_embeddings;
 DELETE FROM bookmark_embeddings;
 ```
 
-Then re-run the backfill — **Settings → Connections & data → Second Brain → Catch up search**, or:
+Then re-run the backfill — **Settings → Data and search → Second Brain → Catch up search**, or:
 
 ```bash
 curl -s -X POST localhost:3000/api/kb/backfill \
@@ -633,7 +633,7 @@ Watch it with `GET /api/kb/backfill-status`, then re-check
 `.embeddingHealth` — it should read `ok: true` with a single `distinctWidths` entry.
 
 **Re-index in one call (preferred):** the appliance now ships a reset-and-rebuild
-endpoint, surfaced as **Settings → Connections & data → Second Brain → Rebuild
+endpoint, surfaced as **Settings → Data and search → Second Brain → Rebuild
 index** (a deliberate two-click arm/confirm button). It clears the same tables as
 the SQL below — vectors *and* the sync ledger together — and starts the backfill
 immediately:
@@ -721,7 +721,7 @@ the full 55-tool table, the Obsidian-bridge explainer, ops facts, and first
 actions. The self-host compose enables the MCP stack by default.
 
 **Give each agent its own named key.** Both key kinds live in one panel:
-**Settings → Connections & data → Connect your AI → Advanced: agent keys and setup files** ("Connections & data" is the
+**Settings → Connections → Connect your AI → Advanced: agent keys and setup files** ("Connections" is the
 group, "Connect your AI" is the page; keys are under its Advanced section). The instance key sits at the top; the *Named
 agent keys* section below it mints one key per agent, each pinned to a verified
 identity, and is the only place a named key can be revoked.
@@ -795,7 +795,7 @@ curl -s http://localhost:3000/api/capabilities | jq '.capabilities | {agentIdent
 MCP keys at `/api/mcp-keys` (each pinned to a verified identity — the key an
 agent uses becomes the agent's principal for authorship, memory and
 notifications). `notifications.available` means the awareness lane exists here
-(`glassy_notify`, the owner surface on the Agent Review page, and the 24h/72h
+(`glassy_notify`, the owner surface on the Agents page, and the 24h/72h
 aging-review escalation). Since 2026-11-26 the cloud reports both too, within its
 plan rows (`agentPolicy`). Clients are expected
 to gate on this manifest — the Glassy Capture extension does exactly that (fail
@@ -852,7 +852,7 @@ server mirror is compared to it **behaviorally** over a corpus of snippets
 Agents can ask you a question and wait for a click: `glassy_request_review`
 (question + 2–10 choices, optionally linked to a note or document), then poll
 `glassy_get_review`. Questions appear under **Decisions** on Today and on the
-**Agent Review** page with one button per choice, an optional comment box, and the
+**Agents** page with one button per choice, an optional comment box, and the
 linked item rendered next to them. This works on a self-host and on Glassy's cloud. Questions
 sync between paired Glassys: answer on either one and it is carried out where it was asked. A
 question left waiting reminds you after a day and again after three days.
@@ -867,10 +867,10 @@ where you can read it. On the appliance it is **enabled by default**
 There are two directions, and they are not interchangeable:
 
 - **Knowledge (MCP)** — the agent calls *into* Glassy. Configure it in
-  **Settings → Connections & data → Connect your AI → Advanced: agent keys and setup files**. This is the 55-tool
+  **Settings → Connections → Connect your AI → Advanced: agent keys and setup files**. This is the 55-tool
   Second Brain lane, with a named key per agent on the appliance.
 - **Dispatch** — Glassy calls *into* the agent. Configure it in **Settings →
-  Connections & data → Agent dispatch**: choose a harness, then a transport,
+  Connections → Connect your AI**, under **Agent dispatch**: choose a harness, then a transport,
   then a placement. Sessions, turns, events and approvals are in the **Agents**
   workspace.
 
@@ -1066,7 +1066,7 @@ On **Windows with WSL2/Docker Desktop**, only the browser extension bridge works
    - Toggle **Obsidian Bridge** on. **Chrome will prompt for permission to access localhost** — click **Allow**. This grants the extension host permission to reach both the Obsidian URL and the Glassy server URL (both are localhost). If you deny it, the popup shows a warning banner and the bridge won't connect.
    - Click **Test Connection** — this tests the FULL bridge loop (server → extension → Obsidian), not just extension→Obsidian. A green result with "plugin v4.x" confirms both legs work.
    - Click **Save**.
-5. **Verify on the server**: open `http://localhost:3000` in your browser, sign in, go to Settings → Connections & data → Obsidian vault. You should see "✓ Extension bridge active — Obsidian connected." The URL/token fields are hidden because the extension manages them.
+5. **Verify on the server**: open `http://localhost:3000` in your browser, sign in, go to Settings → Connections → Obsidian vault. You should see "✓ Extension bridge active — Obsidian connected." The URL/token fields are hidden because the extension manages them.
 6. **Verify via API** (optional): `curl -H "Authorization: Bearer <your-jwt>" http://localhost:3000/api/ext/obsidian-bridge/status` should return `{"connected":true,...}`.
 
 The extension maintains a persistent SSE connection to the server (via the offscreen document, which Chrome does not evict). When the server needs Obsidian data (AI context, vault browsing, search) — or needs to WRITE to the vault (checkbox toggles, add-under-heading, daily-note append, push-to-vault; companion v2.18.0+ transport v2) — it pushes a request to the extension, which calls Obsidian on `127.0.0.1:27124` directly and returns the result, including upstream response headers (ETag) that power concurrency-safe writes. The extension holds the API key locally — it is never sent to the server. The extension advertises its version on connect (`&extv=` on the subscribe URL); the server enables transport v2 only for companions ≥ 2.18.0, so older extensions keep the proven read-only-over-bridge behavior.
@@ -1435,12 +1435,12 @@ operations.
 ### Security model
 
 - The channel authenticates with its **own** sync token — the peer-minted
-  credential stored now in **Settings → Cloud Sync → "Pair token"** (encrypted
+  credential stored now in **Settings → Connections → Another Glassy → "Pair token"** (encrypted
   at rest with the API-key machinery, resolved at every cycle — no restart) or,
   as the bootstrap/recovery path, `GLASSY_SYNC_TOKEN` in `.env` (a saved
   Settings token wins from its next cycle). Separate from the self-host
   membership token (`GLASSY_SELFHOST_TOKEN`) and your login session. Rotate or
-  revoke the receiver-issued token any time from **Settings → Cloud Sync** on
+  revoke the receiver-issued token any time from **Settings → Connections → Another Glassy** on
   the receiving instance — cloud or self-hosted.
 - S2S change and media-serving endpoints check the sync token's owner.
   Do not generalize this to all local diagnostics: the missing-media
@@ -1463,7 +1463,7 @@ operations.
   Cloud Sync badge shows them as `+N paused (type disabled)` so they don't
   read as "stuck".
 - Changes that repeatedly fail to apply are **dead-lettered after 10
-  attempts** and surfaced as an alert in Settings → Cloud Sync. They are
+  attempts** and surfaced as an alert in Settings → Connections → Another Glassy. They are
   never silently dropped — fix the cause and press **Sync now**, or export /
   re-import the affected type.
 - Deletes propagate fully for notes, documents, folders, and voice
@@ -1493,7 +1493,7 @@ A pull row that fails to apply repeatedly is force-acked after 3 attempts (not 1
 is the *push* retry count above) and is **unrecoverable via sync**: it was the cloud's row,
 and the ack tells the cloud it was handled. This loss is now surfaced, not silent — the
 cycle reports it, `sync_state` keeps a cumulative `pull_dead_lettered` count, and
-**Settings → Cloud Sync** health shows `pullDeadLetter`. Recovery is the same cloud-side
+**Settings → Connections → Another Glassy** health shows `pullDeadLetter`. Recovery is the same cloud-side
 re-snapshot + import above. This is the one place sync deliberately trades visibility for
 availability; the alternative is the peer re-delivering an un-applyable row forever.
 
@@ -1511,7 +1511,7 @@ availability; the alternative is the peer re-delivering an un-applyable row fore
   source table and are unaffected.
 - **Appliance says "no peers connected yet":** the cloud side hasn't seen a
   handshake since the credential was set — verify the Pair token
-  (Settings → Cloud Sync shows whether one is stored, encrypted) or the
+  (Settings → Connections → Another Glassy shows whether one is stored, encrypted) or the
   `GLASSY_SYNC_TOKEN` env fallback, `GLASSY_VERIFY_CLOUD_URL`, then **Sync now**.
 
 ---

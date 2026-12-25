@@ -94,7 +94,7 @@ Glassy uses AI you bring, so check the one you chose ([AI on your Glassy](ai.md)
 
 ## Search doesn't find things by meaning
 
-Search by words always works. For meaning, Settings → Connections & data → Second Brain shows
+Search by words always works. For meaning, Settings → Data and search → Second Brain shows
 which model reads your library and what it needs. With Ollama, run
 `ollama pull nomic-embed-text`.
 

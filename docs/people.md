@@ -260,7 +260,7 @@ log, so a download made while the account was closed still shows there after it 
 
 Closing an account also turns off every agent key that person made: an agent using one is told
 "Invalid MCP API key". Reopening the account doesn't turn those keys back on; the person makes
-new ones in **Settings → Connections & data**.
+new ones in **Settings → Connections**.
 
 To leave as an admin, choose **Remove admin** next to your own name first (someone else has to be
 an admin), then **Leave** appears in **People**.

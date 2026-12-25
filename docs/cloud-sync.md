@@ -12,9 +12,9 @@ Sync is off until you turn it on.
 
 ## Turn it on
 
-1. On **the other Glassy**, open Settings → Account → Cloud Sync and choose **Make a token**.
+1. On **the other Glassy**, open Settings → Connections → Another Glassy and choose **Make a token**.
    Copy it. It is shown once.
-2. On **this Glassy**, open Settings → Account → Cloud Sync. Paste it into **Pair token**,
+2. On **this Glassy**, open Settings → Connections → Another Glassy. Paste it into **Pair token**,
    put the other Glassy's address in **Syncs to**. Each box is saved when you leave it or
    press Enter; there is no Save button. It takes effect at the next sync, with no restart.
 3. The panel shows **Sync status**. Choose **Sync now** to run one straight away.
@@ -73,7 +73,7 @@ itself. Keep [backups](backups.md).
 
 ## If something looks wrong
 
-Settings → Account → Cloud Sync shows the state of the connection, how many changes are
+Settings → Connections → Another Glassy shows the state of the connection, how many changes are
 waiting to be sent, and anything held back. If files are reported missing, check that both
 sides are on the same version and have disk space before assuming anything is lost.
 

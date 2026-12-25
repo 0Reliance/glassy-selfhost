@@ -80,7 +80,7 @@ another machine or in a scratch folder and open it.
 
 ## Other ways to take your notes with you
 
-Settings → Connections & data → Import & export saves your notes as files you can read
+Settings → Data and search → Import & export saves your notes as files you can read
 anywhere, including as an Obsidian vault.
 
 Cloud Sync is not a backup. See [Cloud Sync](cloud-sync.md#what-cloud-sync-is-not).

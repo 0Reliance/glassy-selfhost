@@ -68,7 +68,7 @@ always works. Searching by meaning needs one model to read your library.
 - Each workspace uses one search model at a time. Results from two different models can't be
   compared, so Glassy never mixes them.
 
-**Settings → Connections & data → Second Brain** shows which model reads your library, whose
+**Settings → Data and search → Second Brain** shows which model reads your library, whose
 it is (your server, your key or your device), how much is ready, and what it needs if it paused.
 
 Changing the search model means reading the library again with the new one. The Second Brain

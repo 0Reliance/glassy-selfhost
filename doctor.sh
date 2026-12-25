@@ -180,7 +180,7 @@ fi
 ready="$(http_get "$BASE/api/monitoring/ready" || true)"
 if printf '%s' "$ready" | grep -q '"embeddingHealth":{"ok":false'; then
   if [ "$ollama_up" -eq 1 ]; then
-    add attention search "Search by meaning has a problem; search by words still works." "Open Settings → Connections & data → Second Brain in Glassy to see what it needs."
+    add attention search "Search by meaning has a problem; search by words still works." "Open Settings → Data and search → Second Brain in Glassy to see what it needs."
   else
     add ok search "Search works by words. To also search by meaning, choose where AI runs (docs/ai.md)."
   fi

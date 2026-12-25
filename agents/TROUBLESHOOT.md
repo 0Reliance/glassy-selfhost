@@ -81,7 +81,7 @@ Safe without asking: reading logs, `docker compose restart glassy`, `docker comp
 | "No AI provider configured" | Nothing is set up for AI yet | The same choice |
 | Ollama is installed but Glassy does not see it | Inside the container `localhost` is the container | Leave `OLLAMA_BASE_URL` at its default (`http://host.docker.internal:11434`). On Linux, make sure Ollama listens on more than loopback. |
 | An Ollama model answers 404 | The model name in `OLLAMA_MODEL` is not one they pulled | `ollama list`, then set the exact name |
-| Search got worse after changing the search model | Old and new models can't be compared | Settings → Connections & data → Second Brain rebuilds the index. See [../docs/ai.md](../docs/ai.md#search-by-meaning). |
+| Search got worse after changing the search model | Old and new models can't be compared | Settings → Data and search → Second Brain rebuilds the index. See [../docs/ai.md](../docs/ai.md#search-by-meaning). |
 
 ## 7. Data
 
@@ -89,7 +89,7 @@ Safe without asking: reading logs, `docker compose restart glassy`, `docker comp
 |---|---|---|
 | Notes missing after a reinstall | `docker compose down -v` erased the volume, or this is a new folder with a new volume | Ask about backups: [../docs/backups.md](../docs/backups.md). Cloud Sync does not bring old content back by itself. |
 | "The app shows errors but the container is healthy" | Possibly a damaged database | Run the check in [../docs/troubleshooting.md](../docs/troubleshooting.md#the-app-shows-errors-but-glassy-says-its-healthy). It should print `ok`. If it prints problems, stop and tell the person; restoring a backup is their call. |
-| Sync seems slow | Changes travel within about a minute by design | Wait. Then Settings → Account → Cloud Sync → Sync now. [../docs/cloud-sync.md](../docs/cloud-sync.md) |
+| Sync seems slow | Changes travel within about a minute by design | Wait. Then Settings → Connections → Another Glassy → Sync now. [../docs/cloud-sync.md](../docs/cloud-sync.md) |
 
 ## 8. Tell the person
 

@@ -3,7 +3,7 @@
 > The **Zero Reliance Pair** — *"Link your home Glassy to your own private cloud
 > instance — fully yours, no Glassy servers in the loop."*
 >
-> This is the walkthrough behind Settings → Account → Zero Reliance Pair on the cloud.
+> This is the walkthrough behind Settings → Connections → Zero Reliance Pair on the cloud.
 > Any Glassy account can do this: since D3 (2026-10-24) the **pairing token is
 > the anchor, not the membership** — no tier is checked anywhere on the sync
 > path. (The cloud Settings *pane* is shown to Pair holders, active Clear
@@ -71,7 +71,7 @@ fails with `401 SYNC_AUTH_INVALID`.
 The **home appliance presents the token; the VPS validates it.** Two ways, newest
 first (2026-10-27):
 
-- **Settings → Cloud Sync → "Pair token" on the home appliance** — paste the
+- **Settings → Connections → Another Glassy → "Pair token" on the home appliance** — paste the
   token, then press **Enter** or click outside the box (there is no Save button;
   the box saves itself). It is stored **encrypted**,
   resolved at every cycle, and the automated scheduler starts itself:
@@ -88,7 +88,7 @@ path you used.
 
 On your **home appliance**, either:
 
-- **Settings → Cloud Sync → "Syncs to"** — enter `https://<your-domain>`
+- **Settings → Connections → Another Glassy → "Syncs to"** — enter `https://<your-domain>`
   (the URL is resolved per cycle, so this applies from the next one, no
   restart), or
 - **`.env`**: set `GLASSY_SYNC_PEER_URL=https://<your-domain>` and restart the
@@ -105,11 +105,11 @@ other is only about the license.
 
 ## Step 4 — Verify
 
-- Home appliance → Settings → Cloud Sync → **Sync now** — it should cycle
+- Home appliance → Settings → Connections → Another Glassy → **Sync now** — it should cycle
   green against your instance.
 - Change a note on either side; it appears on the other within seconds
   (push) to five minutes (pull).
-- The Cloud Sync panel (backed by `GET /api/sync-token/health`) shows the peer,
+- The Another Glassy page (backed by `GET /api/sync-token/health`) shows the peer,
   the last cycle's status and the per-type cursors. `GET /api/capabilities`
   reports the lane's protection in `syncLane` (`freeCyclesPerHour: null` on an
   appliance — owned hardware carries no throttle).
