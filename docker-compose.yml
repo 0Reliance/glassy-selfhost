@@ -13,6 +13,8 @@ services:
     image: ghcr.io/0reliance/glassy-dash:${GLASSY_TAG:?set GLASSY_TAG in .env to the released version named in .env.example — do NOT use latest (it is the hosted build and omits self-host features). Or run ./install.sh}
     container_name: glassy
     restart: unless-stopped
+    # Glassy finishes what it is saving when it is stopped, up to 10 seconds. Docker would end it then.
+    stop_grace_period: 20s
     ports: ['${APP_PORT:-3000}:8080']
     env_file: [.env]
     environment:

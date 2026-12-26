@@ -28,6 +28,9 @@ password. If that file is gone, the password was already changed.
 
 **I forgot my password.** See [Your account](accounts.md#if-you-forget-your-password).
 
+**I lost my phone and have no recovery codes.** See
+[Two-step sign-in and no phone](reference/operations.md#two-step-sign-in-and-no-phone).
+
 **There's no way to register.** That's expected. A self-host has one account, yours.
 
 **The page loads but signing in does nothing.** The address you're using isn't in

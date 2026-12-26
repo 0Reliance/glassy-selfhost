@@ -409,11 +409,14 @@ If you are logged in as admin and a sub-account user has lost their password:
 
 ```bash
 docker exec -it glassy node -e "
-const db = require('./server/db');
+const sqlite3 = require('sqlite3');
 const bcrypt = require('bcryptjs');
+const db = new sqlite3.Database('/app/data/notes.db');
 const hash = bcrypt.hashSync('NewPassword123!', 12);
-db.prepare('UPDATE users SET password_hash = ? WHERE email = ?').run(hash, 'target@example.com');
-console.log('Done');
+db.run('UPDATE users SET password_hash = ? WHERE email = ?', [hash, 'target@example.com'], function (err) {
+  console.log(err ? err.message : this.changes === 1 ? 'Done' : 'No user has that email. Nothing changed.');
+  db.close();
+});
 "
 ```
 
@@ -423,7 +426,7 @@ Replace `target@example.com` with the sub-account's email and `NewPassword123!` 
 
 ### Option B — Docker exec (admin locked out)
 
-If the admin account itself is inaccessible, reset the password directly in the database with a one-off container. The runtime image already includes `sqlite3` and `bcryptjs`, so no host-side tools are needed. Run this from your `glassy-selfhost` folder so it uses **your pinned image** (never `latest`, which is the hosted build):
+If the admin account itself is inaccessible, reset the password directly in the database with a one-off container. The runtime image already includes what this needs, so no host-side tools are needed. Run this from your `glassy-selfhost` folder so it uses **your pinned image** (never `latest`, which is the hosted build):
 
 ```bash
 # Stop the container first to avoid write conflicts:
@@ -454,7 +457,7 @@ db.run(
 docker compose up -d
 ```
 
-The image ships `sqlite3`, not `better-sqlite3`. The script says plainly when the email matches no user rather than reporting success, and it sets the change-password-at-login flag, so the temporary password is replaced on first sign-in.
+The script says plainly when the email matches no user rather than reporting success, and it sets the change-password-at-login flag, so the temporary password is replaced on first sign-in.
 
 > **The volume path differs by Docker backend.** On Docker Desktop (WSL2/macOS), the volume is inside the Docker VM — don't try to access it via `/var/lib/docker/volumes` on the host. The `docker run` command above works on all platforms because it mounts the named volume directly.
 >
@@ -598,11 +601,11 @@ deleting an index:
 
 ```bash
 docker compose exec glassy node -e "
-  const db = require('./server/db').getDb();
+  const sqlite3 = require('sqlite3');
+  const db = new sqlite3.Database('/app/data/notes.db', sqlite3.OPEN_READONLY);
   for (const t of ['content_embeddings','note_embeddings','voice_embeddings',
                    'document_embeddings','bookmark_embeddings','embedding_sync_status']) {
-    const n = db.prepare('SELECT COUNT(*) n FROM ' + t).get().n;
-    console.log(t, n);
+    db.get('SELECT COUNT(*) n FROM ' + t, (err, row) => console.log(t, err ? err.message : row.n));
   }
 "
 ```
@@ -1303,6 +1306,17 @@ Common causes:
 
 This is expected. Registration is permanently disabled on the self-hosted appliance. Log in with the admin account (see [First boot](#3-first-boot--account-setup)).
 
+### Two-step sign-in and no phone
+
+A person with a recovery code uses that. With no phone and no code left, whoever runs this Glassy
+can turn two-step sign-in off for that person (2.87.0 and later). Their password stays:
+
+```bash
+docker exec -u node glassy node scripts/disable-2fa.js --user person@example.com
+```
+
+They sign in with their password and set two-step sign-in up again in **Settings → Account → Security**.
+
 ### "Invalid verification code" — 2FA rejects a code you just read
 
 Work through these in order. On an appliance, **the clock check is the one that is
@@ -1403,7 +1417,7 @@ Expected. Commerce surfaces are not available on the self-hosted appliance — a
 
 ```bash
 # Check database integrity
-docker exec glassy sqlite3 /app/data/notes.db "PRAGMA integrity_check;"
+docker exec glassy node -e "const s=require('sqlite3');const d=new s.Database('/app/data/notes.db',s.OPEN_READONLY);d.get('PRAGMA integrity_check',(e,r)=>{console.log(e?e.message:Object.values(r)[0]);d.close()})"
 # Should print: ok
 ```
 

@@ -113,7 +113,8 @@ The endpoint is `http://localhost:3000/mcp` with the header `Authorization: Bear
   ```
 
   Add `"--allow-http"` to `args` when the address is not `localhost` or `127.0.0.1`.
-- **Any other client, or plain HTTP:** MCP over streamable HTTP. Send both content types in
+- **Any other client, or plain HTTP:** MCP over streamable HTTP. From 2.87.0 the same address answers
+  both the 2026-07-28 protocol and the older ones; a client needs no setting for it. Send both content types in
   `Accept`, or Glassy answers `406`:
 
   ```bash

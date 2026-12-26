@@ -57,6 +57,9 @@ A question from an assistant appears under **Decisions** on Today, with the choi
 and what each one leads to. Click one; the assistant picks up your answer and carries on.
 Nothing consequential needs to happen without you.
 
+In a chat app that supports MCP Apps, the question can also show as a small Glassy card, and so can
+a note or document the assistant reads. The card opens the item in Glassy. It can't answer for you.
+
 ## What an assistant can't do
 
 - Sign in as you, or see your password.

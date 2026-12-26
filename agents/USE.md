@@ -117,8 +117,10 @@ Use the same agent name on both. What that changes for you:
 
 When you have made something the person should look at, give them a link, not a description:
 
+- `http://localhost:3000/#/canvas/<id>` opens a board in the full view, as large as their window.
+  Give this for every board. `glassy_note_create` and `glassy_note_update` return it as `open`.
 - `http://localhost:3000/#/present/<kind>/<id>` shows one note, document or canvas with nothing
-  around it. Only the signed-in person can open it.
+  of Glassy around it, for one thing to review. Only the signed-in person can open it.
 - `http://localhost:3000/#/notes/<id>` opens the note in the workspace.
 
 Use the address the person actually uses for Glassy if it is not `localhost`. Making a note
@@ -128,6 +130,8 @@ public (`is_public`) changes who can see it. Ask first.
 
 - A board is a note with `type: "canvas"` and one self-contained HTML page as its content.
   Change it by sending the whole page again with `glassy_note_update`; an open board redraws.
+- Design it for a wide screen: on a computer a board opens about 1320 px wide on a laptop, wider on a monitor, and most of the
+  window's height. Let the width decide the columns, and check it in one column at 390 px for a phone.
 - For a picture, `glassy_upload_image` (self-host) gives you `url` for a note's `images` and
   `canvasUrl` for an `<img src>` on a board. On cloud, ask the person to add the picture to a note in the app.
 

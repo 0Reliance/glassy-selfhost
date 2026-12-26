@@ -70,7 +70,7 @@ base / scheduling workspace with an AI integration layer. It ships its own
   on cloud. Full table below.
 - **4 prompts** — server-authored instruction templates. Named and explained in
   [*Prompts*](#the-4-prompts-a-separate-surface-from-tools) below.
-- **9 resources** — 3 static (these are all `resources/list` returns) plus **6 URI
+- **9 resources** — 3 static (`resources/list` returns these, and the card below) plus **6 URI
   templates that discovery will never show you**. Named in
   [*Resources*](#the-9-resources-6-are-not-discoverable) below.
 
@@ -307,7 +307,7 @@ Most mistakes are the right action through the wrong tool. Pick by what you want
 | Give the person a short answer, a checklist or a capture | `glassy_note_create` | a document |
 | Give the person a report, plan or anything with sections | `glassy_create_document` (lands in "Agent work") | a long note |
 | Leave a record of a work session | `glassy_create_digest` | `glassy_notify` (a ping, not a record) |
-| Show something live: a dashboard, a board, a page with script | `glassy_note_create` with `type: "canvas"` and one HTML page | a text note (its renderer strips script and frames) |
+| Show something live: a dashboard, a board, a page with script | `glassy_note_create` with `type: "canvas"` and one HTML page, then give the person its `open` address (`/#/canvas/<id>`) | a text note (its renderer strips script and frames) |
 | Put a picture in a note | `glassy_upload_image`, then its `url` in the note's `images` | a base64 copy |
 | Put a picture on a board | `glassy_upload_image`, then its `canvasUrl` as `<img src>` | a `/uploads/...` path (it stays blank inside a board) |
 | Save a link | `glassy_add_capture` | a note holding only the URL |
@@ -527,7 +527,9 @@ text. Calling the wrong one is the one mistake this table exists to prevent.
 
 A resource is read **by URI**, with no tool call and no argument schema — useful
 when you already know the identifier and want the payload. `resources/list`
-returns **only the three static URIs**. The other six are `ResourceTemplate`s
+returns **only the three static URIs**, and from 2.87.0 `ui://glassy/card.html`: the page a chat
+with MCP Apps draws as a card for `glassy_read_note`, `glassy_read_document`,
+`glassy_request_review` and `glassy_get_review`. It holds no data; don't read it. The other six are `ResourceTemplate`s
 registered with `list: undefined`, which means discovery will never surface them
 and **you have to know the shape to use them**. This section is the only place
 that shape is written down.
@@ -589,10 +591,11 @@ you put the artifact in front of them, already inside their knowledge layer.
 ### Hand over one artifact with no chrome
 
 When the owner needs to LOOK at exactly one thing — the report you just wrote, the
-dashboard you just built — hand them `#/present/<kind>/<id>`, where `<kind>` is
+single note — hand them `#/present/<kind>/<id>`, where `<kind>` is
 `note`, `canvas` or `document`. It renders the artifact and nothing else: no sidebar,
 no header, no back-link, no editor toolbar, no Save button to mis-click, no share or
-report affordances. `Esc` (or the small `×`) leaves.
+report affordances. `Esc` (or the small `×`) leaves. For a board they will come back to, hand
+them `#/canvas/<id>`: it is as large as their window allows and keeps Glassy around it.
 
 It is **owner-only**: a signed-out visitor is sent to sign in and returned to the
 artifact afterwards. That is the difference from `#/w/<slug>/<noteId>`, which is the
@@ -695,11 +698,17 @@ A `canvas` note is the one surface that may embed live content (dashboards,
 charts, build logs) — normal notes cannot: their renderer strips `iframe`/`script`.
 Create one with `glassy_note_create {type:"canvas", content:"<html…>"}` (the content
 is HTML, not markdown). It renders on **four** surfaces, all through the same
-renderer under the same embed policy: `#/canvas/<id>` for full-screen, the note
-modal from Notes, and — since 2.40.7 — the Public Window at
+renderer under the same embed policy: `#/canvas/<id>`, the full view, which is how a
+board opens in a window 1024 px or wider; the note modal in narrower ones; and — since 2.40.7 — the Public Window at
 `#/w/<owner-slug>/<noteId>` once the note is `is_public: true`, and the chrome-free
 `#/present/canvas/<id>`. List them with `glassy_list_notes {type:"canvas"}`, read
 with `glassy_read_note`.
+
+**Design for the full view.** On a computer the board gets nearly the whole window: about
+1320 px wide at 1440, 2440 at 2560. Use the width (columns that fit themselves, such as
+`grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))`) and never fix the page to one
+narrow column. A phone gives it 390 px. When it is ready, hand over the `open` address that
+`glassy_note_create` and `glassy_note_update` return.
 
 The embed policy is an **origin allowlist**, and it is per-instance: self-host
 defaults to LAN hostnames (`localhost`, `127.0.0.1`, `host.docker.internal`), cloud
@@ -723,10 +732,10 @@ path is **blocked by CORS**, so canvas script cannot call the instance's API. Em
 `/widget/*` URL for live first-party data instead.
 
 **Opening a link from a canvas (service-launcher tiles).** The canvas sandbox has no
-`allow-popups`, so `target="_blank"`/`window.open()` inside the canvas is blocked and a
-plain `<a href>` self-navigates (loads the target inside the board). To open a URL in a
-new tab, post a message to the host and let it open the tab through the same origin
-allowlist:
+`allow-popups`, so `target="_blank"`/`window.open()` inside the canvas is blocked. A plain
+`<a href>` works: Glassy opens it on a click, a note, document or board of this Glassy in the
+same window and an allowed site in a new tab. From script, post a message to the host, which
+applies the same origin allowlist:
 
 ```html
 <a onclick="parent.postMessage({type:'glassy-canvas-link-out', url:'https://dash.local'},'*')">Launch</a>

@@ -25,6 +25,9 @@ Lesson: [Capture a thought in seconds](https://learn.glassy.fyi/lessons/capture/
 Notes are for short things. For anything longer, open **Documents** and start a new one. It has
 headings, lists and pictures, and saves as you type.
 
+If Glassy can't be reached, keep typing. The page says **Not saved yet, kept on this device**, and your
+words save by themselves when it is back.
+
 Lesson: [Write long-form documents](https://learn.glassy.fyi/lessons/capture/write-documents)
 
 ## 3. Save a link

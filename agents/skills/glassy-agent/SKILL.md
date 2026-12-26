@@ -45,7 +45,8 @@ memories pass its `id` with new `text`; to drop it, its `id` and `forget: true`.
 - Short answer, checklist or capture: `glassy_note_create`. Report or anything with sections:
   `glassy_create_document`. End-of-session record: `glassy_create_digest`.
 - A board (dashboard, live page): `glassy_note_create` with `type: "canvas"` and one self-contained
-  HTML page. Pictures, on a Glassy the person runs: `glassy_upload_image` gives `url` (for a note)
+  HTML page that fills a wide screen and folds to one column on a phone. Give the person the `open`
+  address from the result (`<address>/#/canvas/<id>`): the full view. Pictures, on a Glassy the person runs: `glassy_upload_image` gives `url` (for a note)
   and `canvasUrl` (for a board). On our cloud, ask the person to add the picture in the app.
 - A voice memo: a search hit (`sources: ["voice"]`) carries only the start; `glassy_read_note` with
   its id returns the whole transcript. A Listen session is a drawing note: `glassy_read_note`
@@ -124,5 +125,5 @@ a preview; say so when you offer one.
 
 ## End of session
 
-Say what you made and where (links: `<address>/#/present/<kind>/<id>`), what you asked that is
+Say what you made and where (links: `<address>/#/canvas/<id>` for a board, `<address>/#/present/<kind>/<id>` for a note or document), what you asked that is
 still open, and what you did not do.

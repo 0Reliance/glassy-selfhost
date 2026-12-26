@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.87.0 | 2026-12-26 | Boards open full size, nothing you type is lost, and new foundations |
 | v2.86.2 | 2026-12-25 | Voice notes on phones, scheduled tasks that run, and live documents |
 | v2.86.1 | 2026-12-25 | Glassy Desktop downloads from Glassy, and a clearer first screen |
 | v2.86.0 | 2026-12-25 | Recovery codes, a clearer way in, and buying before you have an account |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.73.0 | 2026-12-11 | Connect Claude and ChatGPT by signing in |
 | v2.72.0 | 2026-12-10 | A team's shared work in one place, private stays private |
 | v2.71.1 | 2026-12-09 | Deleting an account removes everything in it |
-| v2.71.0 | 2026-12-08 | Members can ask the group's agent, and checklists keep their items |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.
