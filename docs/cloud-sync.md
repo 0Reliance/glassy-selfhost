@@ -4,6 +4,8 @@ Cloud Sync keeps this Glassy and one other Glassy in step. The other one is eith
 
 - **your Glassy cloud account** (app.glassy.fyi or clear.glassy.fyi), so your notes are also
   there when you're away from this machine, or
+- **a Glassy DIY you belong to**. Only your own things travel; what others share with you
+  stays there. If you're removed from its people, the link ends, or
 - **a second Glassy you run yourself**, on your own server. That is a Zero Reliance Pair:
   two machines that are both yours, with no Glassy server in between. Setup is in
   [PAIRING.md](../PAIRING.md).

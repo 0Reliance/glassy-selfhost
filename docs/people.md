@@ -2,8 +2,9 @@
 
 One person starts it. Any admin can run it: invite people, choose what each person may do, make
 groups, share what everyone needs and let an agent help. Nobody signs in as anyone else, and
-nobody's private notes are opened while their account is open: only a closed account's things
-can be downloaded, by an admin, and each download is in the activity log.
+private notes stay private. An admin sees someone's notes only while looking after a space that has
+that option on, and the person sees when it is. Only a closed account's things can be downloaded,
+by an admin. Each visit and each download is in the activity log.
 
 This page is written for you and for an agent you hand it to. Everything here works in the
 app, in **People** in the sidebar, and through the agent tools at the end.
@@ -64,7 +65,7 @@ app, in **People** in the sidebar, and through the agent tools at the end.
 Admins can't be looked after and can't sign in on a shared device, so those two options are
 for members.
 
-An admin never reads the private notes of anyone whose account is open. **Download their
+An admin can read the notes of someone whose account is open only during such a visit. **Download their
 things** works only once an account is closed (see "When someone leaves"), and each download is
 in the activity log. A visit to someone's space is shown on screen and
 kept in the activity log, with every change made during it. It lasts at most 8 hours and can't

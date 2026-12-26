@@ -80,7 +80,10 @@ another machine or in a scratch folder and open it.
 
 ## Other ways to take your notes with you
 
-Settings → Data and search → Import & export saves your notes as files you can read
-anywhere, including as an Obsidian vault.
+In Settings → Data and search → Import & export, **Download everything** saves one workspace as a
+.zip you can read without Glassy: documents in their folders, your original PDF and Word files,
+notes, pictures, recordings and saved pages. The same page exports only your notes, including as an
+Obsidian vault. These are copies to read and take elsewhere. To put a whole Glassy back as it was,
+use the backups above.
 
 Cloud Sync is not a backup. See [Cloud Sync](cloud-sync.md#what-cloud-sync-is-not).

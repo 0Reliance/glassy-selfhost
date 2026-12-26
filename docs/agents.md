@@ -98,8 +98,9 @@ a machine with 16 GB of memory or more. The first request can take a minute whil
    `HELPER_MODEL` if you want a model other than `qwen3.5:9b`. Pull the model in Ollama first.
 3. Start it with the other files:
    `docker compose -f docker-compose.yml -f docker-compose.ollama.yml -f docker-compose.helper.yml up -d`
-4. On the **Agents** page, add a connection named **Helper** at `http://helper:8650` with the same
-   token.
+4. On the **Agents** page, choose **Add an agent**, then **Hermes** (the Helper connects the same
+   way). Name it **Helper**, set the address to `http://helper:8650`, and give the same token as its
+   key.
 5. In **People → Agents**, give Helper reach and turn on **Let members ask it**.
 
 To stop it, leave `docker-compose.helper.yml` out next time you start Glassy. Its conversations

@@ -5,8 +5,9 @@ Two different jobs. Both start the same way: take a copy of your notes first.
 ## Take a copy first
 
 Follow [Backups](backups.md#keep-a-copy-somewhere-else). It saves your database, images and
-recordings into one file, and tells you to keep `.env` too. If you want your notes as files you
-can read anywhere, use Settings → Data and search → Import & export.
+recordings into one file, and tells you to keep `.env` too. If you want everything as files
+you can read anywhere, use **Download everything** in Settings → Data and search → Import & export,
+once in each workspace.
 
 ## Move Glassy to another machine
 

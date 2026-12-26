@@ -1408,7 +1408,8 @@ sync health, so a nonzero value is the thing to look at before concluding
 The Pair is two Glassys the person runs themselves, a home one and one on their own server,
 syncing with each other with no Glassy server in between.
 
-- It is a one-time purchase, made in the store on their Glassy cloud account. A pair that is set
+- In the store it is "Glassy DIY for one". The one-time purchase pays for a year of setup help;
+  linking two Glassys works without it. A pair that is set
   up keeps running whatever happens to a membership.
 - The setup steps are in [PAIRING.md](../PAIRING.md), and in the app under Settings → Connections → Zero Reliance Pair.
 - It does not change how the account is confirmed at start. One setting names the Glassy to sync
