@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.89.0 | 2026-12-30 | A way back into a hosted Glassy, and refunds that reach it |
 | v2.88.0 | 2026-12-26 | Take everything with you in one file, and Help that was missing |
 | v2.87.0 | 2026-12-26 | Boards open full size, nothing you type is lost, and new foundations |
 | v2.86.2 | 2026-12-25 | Voice notes on phones, scheduled tasks that run, and live documents |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.73.2 | 2026-12-13 | Search by meaning works on Glassy's cloud after you reload |
 | v2.73.1 | 2026-12-12 | Claude and ChatGPT can sign in on Glassy's cloud |
 | v2.73.0 | 2026-12-11 | Connect Claude and ChatGPT by signing in |
-| v2.72.0 | 2026-12-10 | A team's shared work in one place, private stays private |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.
