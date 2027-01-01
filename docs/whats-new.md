@@ -6,6 +6,7 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.90.0 | 2027-01-01 | Glassy Desktop works with any Glassy, and you can delete your own account |
 | v2.89.1 | 2026-12-30 | Billing that shows only your Glassy, and receipts |
 | v2.89.0 | 2026-12-30 | A way back into a hosted Glassy, and refunds that reach it |
 | v2.88.0 | 2026-12-26 | Take everything with you in one file, and Help that was missing |
@@ -35,6 +36,5 @@ The newest releases, newest first. To get one, see [Update Glassy](upgrade.md).
 | v2.73.5 | 2026-12-14 | One place answers every self-hosted Glassy's licence check |
 | v2.73.3 | 2026-12-13 | Groundwork for one place that keeps every Glassy's licence |
 | v2.73.2 | 2026-12-13 | Search by meaning works on Glassy's cloud after you reload |
-| v2.73.1 | 2026-12-12 | Claude and ChatGPT can sign in on Glassy's cloud |
 
 The full notes for every release are at <https://docs.glassy.fyi/changelog/>.

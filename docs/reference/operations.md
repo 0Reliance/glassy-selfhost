@@ -1441,18 +1441,20 @@ docker compose up -d
 
 ## 12. Cloud Sync (cross-instance data sync)
 
-Cloud Sync keeps this appliance and your Glassy cloud account two-way in
-sync. Setup (token, `.env`, scheduler tuning) is documented in the README's
-**Cloud Sync** section; this section covers the security model and day-2
+Cloud Sync keeps this appliance and another Glassy in step. Setup is in
+[Cloud Sync](../cloud-sync.md); this section covers the security model and day-2
 operations.
 
 ### Security model
 
-- The channel authenticates with its **own** sync token — the peer-minted
-  credential stored now in **Settings → Connections → Another Glassy → "Pair token"** (encrypted
-  at rest with the API-key machinery, resolved at every cycle — no restart) or,
-  as the bootstrap/recovery path, `GLASSY_SYNC_TOKEN` in `.env` (a saved
-  Settings token wins from its next cycle). Separate from the self-host
+- The channel authenticates with its **own** sync token, one for each connected Glassy. It is
+  handed over when the person chooses **Allow** on the other Glassy, or made there and pasted
+  here. The side that runs the syncs keeps it encrypted at rest and reads it at every cycle;
+  `GLASSY_SYNC_TOKEN` in `.env` is the bootstrap/recovery path (a saved token wins).
+- **Allow** sends the browser back with a code that works once, for two minutes, and only for the
+  Glassy that asked. It goes only to the address shown on the Allow page, and never without
+  https outside this machine, the home network or a tailnet. The token itself is never shown or
+  put in an address. Separate from the self-host
   membership token (`GLASSY_SELFHOST_TOKEN`) and your login session. Rotate or
   revoke the receiver-issued token any time from **Settings → Connections → Another Glassy** on
   the receiving instance — cloud or self-hosted.
@@ -1484,38 +1486,32 @@ operations.
   recordings. Deletes of bookmarks, collections, highlights, conversations,
   and pinned tags are best-effort — delete on the other instance too.
 
-### Sync is a state channel, not a restore path 
+### A new connection copies what was there before
 
-**Reinstalling the appliance does not pull your existing content back.** The cloud
-holds a *queue of changes since a peer last pulled*, not a snapshot of your account. A
-fresh appliance joins with an empty cursor and receives only changes produced *after* it
-joined — content a previous appliance already consumed is not re-delivered, and the cloud
-queue legitimately reads empty while the new appliance pulls `0` rows forever. Every
-health surface reads green, because nothing is wrong: that *is* the expected fresh-install
-state.
+Each connected Glassy has a queue of its own on the side it connects to. When one is connected, both
+sides queue everything they already have, once, a part at a time, and the newest version of an item
+wins. So a fresh appliance fills up when it is connected, and **Copy everything again** repeats it at
+any time. Changes already waiting are not lost while a Glassy is off; only the newest copy of each item
+is kept for it.
 
-To move existing content onto a new appliance, use the restore path, not sync:
+This needs 2.90 or later on both sides. With an older one on the other side, only changes made after
+connecting travel, and older content needs the backup file (see §8 "Backup & restore") or
+`POST /api/sync/reset` there with `POST /api/sync-data/import` here.
 
-- **If you still have the old data volume**, restore the backup file (see §8 "Backup &
-  restore").
-- **If the old appliance is gone**, export from the cloud and import locally:
-  `POST /api/sync/reset { "type": "<content type>" }` on the cloud returns a full snapshot
-  JSON, which `POST /api/sync-data/import` on the appliance applies with server-side
-  identity remap. Repeat per content type.
+Sync is not a backup: deletions and mistakes travel too.
 
 A pull row that fails to apply repeatedly is force-acked after 3 attempts (not 10 — that
 is the *push* retry count above) and is **unrecoverable via sync**: it was the cloud's row,
 and the ack tells the cloud it was handled. This loss is now surfaced, not silent — the
 cycle reports it, `sync_state` keeps a cumulative `pull_dead_lettered` count, and
-**Settings → Connections → Another Glassy** health shows `pullDeadLetter`. Recovery is the same cloud-side
-re-snapshot + import above. This is the one place sync deliberately trades visibility for
+**Settings → Connections → Another Glassy** health shows `pullDeadLetter`. Recovery is
+**Copy everything again**, once the cause is fixed. This is the one place sync deliberately trades visibility for
 availability; the alternative is the peer re-delivering an un-applyable row forever.
 
 ### Troubleshooting
 
-- **"0 rows pulled forever while every health surface is green":** expected on a
-  fresh install — sync is a state channel, not restore (see above). Use the
-  cloud-side export + `sync-data/import` to bring existing content over.
+- **Something from before the connection is missing:** choose **Copy everything again**. If nothing
+  comes, check that both sides are on 2.90 or later.
 - **Pending badge never drains:** check the cloud-side panel. Rows may be
   paused (type disabled) or dead-lettered (alert shown) — both are visible,
   neither loses data.
@@ -1524,9 +1520,9 @@ availability; the alternative is the peer re-delivering an un-applyable row fore
   clouds) are skipped during migration; live rows are attributed from their
   source table and are unaffected.
 - **Appliance says "no peers connected yet":** the cloud side hasn't seen a
-  handshake since the credential was set — verify the Pair token
-  (Settings → Connections → Another Glassy shows whether one is stored, encrypted) or the
-  `GLASSY_SYNC_TOKEN` env fallback, `GLASSY_VERIFY_CLOUD_URL`, then **Sync now**.
+  handshake since the credential was set — check what
+  Settings → Connections → Another Glassy says under **This Glassy syncs with** (or the
+  `GLASSY_SYNC_TOKEN` and `GLASSY_SYNC_PEER_URL` settings), then **Sync now**.
 
 ---
 

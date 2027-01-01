@@ -14,15 +14,39 @@ Sync is off until you turn it on.
 
 ## Turn it on
 
-1. On **the other Glassy**, open Settings → Connections → Another Glassy and choose **Make a token**.
-   Copy it. It is shown once.
-2. On **this Glassy**, open Settings → Connections → Another Glassy. Paste it into **Pair token**,
-   put the other Glassy's address in **Syncs to**. Each box is saved when you leave it or
-   press Enter; there is no Save button. It takes effect at the next sync, with no restart.
-3. The panel shows **Sync status**. Choose **Sync now** to run one straight away.
+1. On **this Glassy**, open Settings → Connections → Another Glassy.
+2. Choose **Glassy cloud**, **Glassy Clear**, or **Another Glassy** and type its address as you see
+   it in your browser.
+3. The other Glassy opens. Sign in there if it asks, check that the address it shows is this Glassy's,
+   and choose **Allow**. You come back here, connected.
 
-The sync token is separate from your self-host pairing token. You can replace it at any time;
-the old one stops working at once.
+Both sides then copy what the other is missing, including everything from before you connected.
+With a large library this takes a while; the page says how much is left.
+
+The address has to start with `https://`, unless the other Glassy is on this machine, your home
+network or your tailnet.
+
+### With a token, when Allow can't be used
+
+An older Glassy, or one whose page you can't open from here, takes a token:
+
+1. On **the other Glassy**, open Another Glassy and choose **Make a token to paste by hand**. Copy it.
+   It is shown once.
+2. On **this Glassy**, choose **Connect with a token instead**. Put the other Glassy's address in
+   **Syncs to** and the token in **Pair token**. Each box is saved when you leave it or press Enter;
+   there is no Save button. It takes effect at the next sync, with no restart.
+
+The sync token is separate from your self-host pairing token.
+
+### Several Glassys
+
+Any number up to 20 can connect to one Glassy, for example two computers with Glassy Desktop and a
+server at home. Each has its own token and its own line under **Connected to this one**, and gets
+every change. What one sends reaches the others through the Glassy they share. Turn one off there and
+the others go on.
+
+Before 2.90 an account had one token. A Glassy connected with it keeps working. If two computers use
+it, each gets only part of the changes: connect each one again, then turn the earlier token off.
 
 ## What syncs
 
@@ -39,11 +63,14 @@ A few things to know:
 - **Public stays where you set it.** Whether a note, document or bookmark is public never
   travels. Something that arrives by sync is private on the Glassy it arrives at, until you
   make it public there.
-- **Images and audio** are fetched after the items that use them. Give a large library a few
+- **Images and audio** travel after the items that use them, both ways. Each side needs 2.90 for a
+  recording's sound to go to the other Glassy as well as come from it. Give a large library a few
   rounds.
 - **Calendar events synced to a Glassy cloud account count toward its storage.** The panel
   says so where you choose.
-- **Changes arrive within about a minute.** A full round runs every five minutes as a backstop.
+- **Changes made here leave within about a minute.** Changes made on the other side arrive at the next
+  round, which runs every five minutes, or at once with **Sync now**. On a Free cloud account rounds
+  run at most twice an hour.
 - **Your agents on both Glassys.** An agent holds a separate key on each Glassy; give it the same
   name on both so its notes and memories line up. What an agent writes, its own memories, and its
   questions under Decisions with your answers travel. Answer a question on either Glassy and it is
@@ -62,9 +89,13 @@ In **Sync settings**:
 
 ## What Cloud Sync is not
 
-It is not a backup, and it won't refill an empty Glassy. Sync carries changes as they happen.
-If you reinstall and start with an empty library, sync does not bring your old notes back by
-itself. Keep [backups](backups.md).
+It is not a backup. What you delete on one side is deleted on the other, and a mistake travels like
+any other change. Keep [backups](backups.md).
+
+Connecting an empty Glassy does bring your things over: a new connection copies what each side is
+missing. If something from before is missing later, choose **Copy everything again**. It adds what
+isn't there and never replaces a newer version. Old versions of an item and the contents of files
+that are gone from both sides can't come back this way.
 
 ## Known limits
 
@@ -76,7 +107,8 @@ itself. Keep [backups](backups.md).
 ## If something looks wrong
 
 Settings → Connections → Another Glassy shows the state of the connection, how many changes are
-waiting to be sent, and anything held back. If files are reported missing, check that both
+waiting to be sent, and anything held back. Under **Connected to this one** it also says when each
+connected Glassy was last here. If files are reported missing, check that both
 sides are on the same version and have disk space before assuming anything is lost.
 
 For scripts: `GET /api/sync-token/health` (signed in) reports the same state. More detail in

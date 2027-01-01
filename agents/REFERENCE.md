@@ -1182,10 +1182,14 @@ reason it stopped working — and it was a privilege escalation, not a feature.
 - `check-url`/fetch validation rejects `localhost` targets in a
   few legacy call sites on self-host; use `127.0.0.1` or the tailnet host
   where possible.
-- Cloud sync is intentionally OFF until a credential exists: the peer-minted
-  sync token pasted in Settings → Connections → Another Glassy (stored **encrypted** on the
-  `sync_peers` row, resolved per cycle — no restart) or the bootstrap/legacy
-  `GLASSY_SYNC_TOKEN` env var. `/api/sync-token/settings` reports `hasToken`
+- Cloud sync is intentionally OFF until a credential exists. The person makes one with
+  **Allow**: Settings → Connections → Another Glassy, choose where, allow it there (only a
+  person's own sign-in can; an agent's key is refused). By hand: a token made on the other
+  Glassy and pasted there. Both are stored **encrypted** on the `sync_peers` row and resolved
+  per cycle, with no restart; `GLASSY_SYNC_TOKEN` is the bootstrap/legacy way. On the
+  receiving side every connected Glassy has its own token (`gsl_…`) and its own queue:
+  `GET /api/sync-token` lists them in `links`, `DELETE /api/sync-token/links/:id` turns one
+  off. `/api/sync-token/settings` reports `hasToken`
   and `GET /api/sync-token/health` reports `credentialSource: settings | env |
   null` (never a value); the S2S budget's unit is a CYCLE — the peer's
   `syncLane` manifest fields (`cycleHeader`, `freeCyclesPerHour`,
@@ -1348,12 +1352,11 @@ minimum cycle gap (`MIN_CYCLE_GAP_MS`) overrides the 10-second fast-check.
 It is latency, not data loss — the 5-minute full cycle is the backstop.
 Don't file "sync is broken" because a write didn't appear within 10s.
 
-**Sync is a state channel, not a restore path.** Reinstalling, or re-syncing a
-fresh install, does **not** pull an account's cloud content back down — sync
-propagates *new* changes in both directions, it does not rehydrate history.
-To recover content on a device, use the owner's export/import (the sync engine's
-`sync/reset` re-snapshot + `sync-data/import` is the cloud-side answer, and only
-for a *confirmed* loss — see [Cloud Sync](../docs/cloud-sync.md)). If a pull row was
+**A new connection copies what was there before; sync is still not a backup.** Since
+2.90 connecting a Glassy (or **Copy everything again**, `POST /api/sync-token/full-copy`)
+has both sides queue everything once, and a newer version is never replaced. Both sides
+need 2.90 for that: with an older one, only *new* changes travel. Deletions and mistakes
+travel too, so backups are still the way back (see [Cloud Sync](../docs/cloud-sync.md)). If a pull row was
 force-acked after three failed applies, it used to vanish silently while health
 still read green; that loss is now a cumulative **`pullDeadLetter`** count in the
 sync health, so a nonzero value is the thing to look at before concluding

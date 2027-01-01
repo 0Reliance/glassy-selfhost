@@ -88,9 +88,9 @@ Safe without asking: reading logs, `docker compose restart glassy`, `docker comp
 
 | What you see | Cause | Fix |
 |---|---|---|
-| Notes missing after a reinstall | `docker compose down -v` erased the volume, or this is a new folder with a new volume | Ask about backups: [../docs/backups.md](../docs/backups.md). Cloud Sync does not bring old content back by itself. |
+| Notes missing after a reinstall | `docker compose down -v` erased the volume, or this is a new folder with a new volume | Ask about backups: [../docs/backups.md](../docs/backups.md). If another Glassy was connected, connect it again in Settings → Connections → Another Glassy: it copies what is missing (both on 2.90 or later). |
 | "The app shows errors but the container is healthy" | Possibly a damaged database | Run the check in [../docs/troubleshooting.md](../docs/troubleshooting.md#the-app-shows-errors-but-glassy-says-its-healthy). It should print `ok`. If it prints problems, stop and tell the person; restoring a backup is their call. |
-| Sync seems slow | Changes travel within about a minute by design | Wait. Then Settings → Connections → Another Glassy → Sync now. [../docs/cloud-sync.md](../docs/cloud-sync.md) |
+| Sync seems slow | Changes leave within about a minute and arrive at the next round, every five minutes, by design | Wait. Then Settings → Connections → Another Glassy → Sync now. [../docs/cloud-sync.md](../docs/cloud-sync.md) |
 
 ## 8. Tell the person
 

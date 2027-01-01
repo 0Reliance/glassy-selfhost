@@ -52,56 +52,39 @@ docker compose -f docker-compose.yml -f docker-compose.https.yml up -d
 Your instance now runs at `https://<your-domain>` — the same software, your
 hardware, your data volume.
 
-## Step 2 — Mint the VPS instance's sync token
+## Step 2 — Connect your home appliance to it
 
-Sign in to **your new instance** (not the cloud) as its owner:
+On your **home appliance**, open Settings → Connections → Another Glassy, choose **Another Glassy**
+and type `https://<your-domain>`.
 
-```
-https://<your-domain>/#/settings?g=account&s=cloud-sync
-```
-
-Generate the sync token there. This token pairs the two machines **to each
-other**; it never reaches Glassy's servers.
-
-## Step 2b — Give that token to your home appliance
-
-This is the step the walkthrough used to leave out, and without it every cycle
-fails with `401 SYNC_AUTH_INVALID`.
-
-The **home appliance presents the token; the VPS validates it.** Two ways, newest
-first (2026-10-27):
-
-- **Settings → Connections → Another Glassy → "Pair token" on the home appliance** — paste the
-  token, then press **Enter** or click outside the box (there is no Save button;
-  the box saves itself). It is stored **encrypted**,
-  resolved at every cycle, and the automated scheduler starts itself:
-  **no restart, no .env.**
-- **`.env` (bootstrap/recovery)**: set `GLASSY_SYNC_TOKEN=<the token>` and
-  restart the appliance container. The token is read at boot there — editing
-  `.env` alone does nothing until the restart. (A token saved in Settings WINS
-  over the env value from its next cycle.)
-
-Rotating later means minting a new token on the VPS and repeating whichever
-path you used.
-
-## Step 3 — Point your home appliance at your instance
-
-On your **home appliance**, either:
-
-- **Settings → Connections → Another Glassy → "Syncs to"** — enter `https://<your-domain>`
-  (the URL is resolved per cycle, so this applies from the next one, no
-  restart), or
-- **`.env`**: set `GLASSY_SYNC_PEER_URL=https://<your-domain>` and restart the
-  container.
+Your new instance opens. Sign in there as its owner, check that the address it shows is your home
+appliance's, and choose **Allow**. That is all: the two machines now hold a key that only they know,
+it never reaches Glassy's servers, and both start copying what the other is missing.
 
 The license check is untouched: it goes to licence.glassy.fyi (or the optional
-`GLASSY_VERIFY_CLOUD_URL`) whatever the peer is — one setting names the peer, the
-other is only about the license.
+`GLASSY_VERIFY_CLOUD_URL`) whatever the peer is. One setting names the peer, the other is only about
+the license.
 
-> **Two credentials, two lifetimes.** The peer URL is per-cycle (Settings works,
-> no restart). The pair token is per-cycle now TOO (Settings, stored encrypted,
-> no restart); only the `.env` fallback path is boot-time (`.env` + restart).
-> Confusing the two is what makes a correct-looking pairing fail every cycle.
+## Step 3 — Only if Allow can't be used
+
+When the browser you use can't open both machines, or one of them runs a version before 2.90, use a
+token. The **home appliance presents the token; the VPS validates it.**
+
+1. On the **VPS instance**, open Another Glassy and choose **Make a token to paste by hand**. It is
+   shown once.
+2. On the **home appliance**, choose **Connect with a token instead**. Put `https://<your-domain>` in
+   **Syncs to** and the token in **Pair token**, and press Enter in each. It is stored encrypted and
+   read at every sync: no restart.
+
+Or, when you can't open Settings on the appliance, set `GLASSY_SYNC_TOKEN=<the token>` and
+`GLASSY_SYNC_PEER_URL=https://<your-domain>` in its `.env` and restart the appliance container. A token
+saved in Settings is used first.
+
+A sync that fails with `401 SYNC_AUTH_INVALID` means the appliance has no token, or one from another
+instance.
+
+To replace a token, make a new one on the VPS, paste it on the appliance, then turn the old one off on
+the VPS. Making one cuts nobody off.
 
 ## Step 4 — Verify
 
@@ -116,12 +99,11 @@ other is only about the license.
 
 ## If something goes wrong
 
-- **Sync cycles fail after pointing at the VPS** — the token was minted on the
-  wrong instance, or the VPS's HTTPS certificate is not trusted yet. Re-mint on
-  the VPS instance and re-paste; check `docker compose logs glassy`.
-- **You want to go back to cloud sync** — clear the "Syncs to" field (or
-  remove `GLASSY_SYNC_PEER_URL`) and the appliance falls back to your cloud
-  account. Nothing is deleted on either side.
+- **Sync fails after connecting** — the VPS's HTTPS certificate may not be trusted yet, or a token
+  made by hand came from the wrong instance. Connect again with Allow; check
+  `docker compose logs glassy`.
+- **You want to go back to cloud sync** — on the home appliance choose **Disconnect**, then **Glassy
+  cloud** or **Glassy Clear**. If you used `.env`, remove both settings there too. Nothing is deleted on either side.
 - **The membership check broke** — that is a different relationship entirely;
   see the main README's troubleshooting section.
 
